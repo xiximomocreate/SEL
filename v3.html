@@ -628,6 +628,21 @@ header.nav{background:rgba(255,254,251,.96);border-bottom:1px solid #E9D9C6;box-
 #art,#journey{background:linear-gradient(135deg,#F2EDFC,#F8F4FF)}
 #sel,#journey-sel{background:linear-gradient(135deg,#E8F5E9,#F3FAF1)}
 .mentor-pillar[data-theme="peach"]{--mentor-ink:#D96B4C}
+/* V3: restore V1 component-level color roles without changing layout. */
+.hero h1 span{color:var(--coral-d);background:linear-gradient(transparent 72%,rgba(247,200,79,.72) 72%)}
+#courses .course{--story:#EBC1A8;--story-ink:#875D48;background:#FFFDFA;border-color:#E6D8C7}
+#courses .course[data-story="sage"]{--story:#C7DBC1;--story-ink:#526F4D}
+#courses .course[data-story="sky"]{--story:#BFDCE5;--story-ink:#486D7B}
+#courses .course[data-story="lav"]{--story:#E0D1EC;--story-ink:#756184}
+#courses .course-head .badge{background:#FFFDFA}
+#courses .course .desc{color:#705E50}
+#courses .course .actions .btn:not(.line){background:var(--story);color:#49372F}
+.emotion-orb{--orb-color:#EBC1A8}
+.mentor-pillar{--mentor-color:#C7DBC1;--mentor-ink:#526F4D}
+.mentor-pillar[data-theme="peach"]{--mentor-color:#EBC1A8;--mentor-ink:#875D48}
+.mentor-pillar[data-theme="sky"]{--mentor-color:#BFDCE5;--mentor-ink:#486D7B}
+.mentor-pillar.mentor-integrated{background:#FFFDFA;border-color:#E6D8C7}
+.mentor-card-head{background:color-mix(in srgb,var(--mentor-color) 34%,#FFFDFA);border-bottom-color:color-mix(in srgb,var(--mentor-color) 75%,#E6D8C7)}
 </style>
 </head>
 <body>
@@ -1120,24 +1135,24 @@ const SITE_CONFIG = {
   // 情緒小卡：正式圖片上傳後，在此陣列填入 src、label、color。
   // 正式情緒小卡圖片：由 GitHub 上傳紀錄取得完整檔名。
   const EMOTION_CARDS = [
-    {src:"images/card_573446683_17884042095402683_5326388527592583230_n.jpg",label:'情緒小卡 01',color:'#F28B6E'},
-    {src:"images/card_579705372_17884273296402683_2439643930076655894_n.jpg",label:'情緒小卡 02',color:'#8FCBA6'},
-    {src:"images/card_581539436_17884673619402683_1021334897210234059_n.jpg",label:'情緒小卡 03',color:'#8CC9EA'},
-    {src:"images/card_581760740_17884610733402683_139548044507807197_n.jpg",label:'情緒小卡 04',color:'#B9A6E3'},
-    {src:"images/card_582330164_17885028810402683_2568767517491806195_n.jpg",label:'情緒小卡 05',color:'#F7C84F'},
-    {src:"images/card_587429109_17885942829402683_2041850744982397914_n.jpg",label:'情緒小卡 06',color:'#F28B6E'},
-    {src:"images/card_590580324_17887714206402683_5134618398627878060_n.jpg",label:'情緒小卡 07',color:'#8FCBA6'},
-    {src:"images/card_670386494_17906527983402683_5337627118353121934_n.jpg",label:'情緒小卡 08',color:'#8CC9EA'},
-    {src:"images/card_670475209_17906528004402683_4216867544108953795_n.jpg",label:'情緒小卡 09',color:'#B9A6E3'},
-    {src:"images/card_670512909_17906527911402683_8526354326201594813_n.jpg",label:'情緒小卡 10',color:'#F7C84F'},
-    {src:"images/card_670792557_17906527956402683_4179271270624066599_n.jpg",label:'情緒小卡 11',color:'#F28B6E'},
-    {src:"images/card_671106176_17906527974402683_4104698445430499025_n.jpg",label:'情緒小卡 12',color:'#8FCBA6'},
-    {src:"images/card_671222293_17906527971402683_2960480967363865313_n.jpg",label:'情緒小卡 13',color:'#8CC9EA'},
-    {src:"images/card_671245359_17906527992402683_2873949717416993126_n.jpg",label:'情緒小卡 14',color:'#B9A6E3'},
-    {src:"images/card_671829881_17906527920402683_8883419300524475877_n.jpg",label:'情緒小卡 15',color:'#F7C84F'},
-    {src:"images/card_671832889_17906527938402683_4498932434478366423_n.jpg",label:'情緒小卡 16',color:'#F28B6E'},
-    {src:"images/card_673129712_17906527947402683_7213867403708590719_n.jpg",label:'情緒小卡 17',color:'#8FCBA6'},
-    {src:"images/card_673774318_17906527929402683_3773116962342385719_n.jpg",label:'情緒小卡 18',color:'#8CC9EA'}
+    {src:"images/card_573446683_17884042095402683_5326388527592583230_n.jpg",label:'情緒小卡 01',color:'#EBC1A8'},
+    {src:"images/card_579705372_17884273296402683_2439643930076655894_n.jpg",label:'情緒小卡 02',color:'#C7DBC1'},
+    {src:"images/card_581539436_17884673619402683_1021334897210234059_n.jpg",label:'情緒小卡 03',color:'#BFDCE5'},
+    {src:"images/card_581760740_17884610733402683_139548044507807197_n.jpg",label:'情緒小卡 04',color:'#E0D1EC'},
+    {src:"images/card_582330164_17885028810402683_2568767517491806195_n.jpg",label:'情緒小卡 05',color:'#E7CF91'},
+    {src:"images/card_587429109_17885942829402683_2041850744982397914_n.jpg",label:'情緒小卡 06',color:'#EBC1A8'},
+    {src:"images/card_590580324_17887714206402683_5134618398627878060_n.jpg",label:'情緒小卡 07',color:'#C7DBC1'},
+    {src:"images/card_670386494_17906527983402683_5337627118353121934_n.jpg",label:'情緒小卡 08',color:'#BFDCE5'},
+    {src:"images/card_670475209_17906528004402683_4216867544108953795_n.jpg",label:'情緒小卡 09',color:'#E0D1EC'},
+    {src:"images/card_670512909_17906527911402683_8526354326201594813_n.jpg",label:'情緒小卡 10',color:'#E7CF91'},
+    {src:"images/card_670792557_17906527956402683_4179271270624066599_n.jpg",label:'情緒小卡 11',color:'#EBC1A8'},
+    {src:"images/card_671106176_17906527974402683_4104698445430499025_n.jpg",label:'情緒小卡 12',color:'#C7DBC1'},
+    {src:"images/card_671222293_17906527971402683_2960480967363865313_n.jpg",label:'情緒小卡 13',color:'#BFDCE5'},
+    {src:"images/card_671245359_17906527992402683_2873949717416993126_n.jpg",label:'情緒小卡 14',color:'#E0D1EC'},
+    {src:"images/card_671829881_17906527920402683_8883419300524475877_n.jpg",label:'情緒小卡 15',color:'#E7CF91'},
+    {src:"images/card_671832889_17906527938402683_4498932434478366423_n.jpg",label:'情緒小卡 16',color:'#EBC1A8'},
+    {src:"images/card_673129712_17906527947402683_7213867403708590719_n.jpg",label:'情緒小卡 17',color:'#C7DBC1'},
+    {src:"images/card_673774318_17906527929402683_3773116962342385719_n.jpg",label:'情緒小卡 18',color:'#BFDCE5'}
   ];
   const emotionStage=document.getElementById('emotionStage');
   if(emotionStage){
@@ -1151,7 +1166,7 @@ const SITE_CONFIG = {
     const shown=Array(orbs.length).fill(-1);
     const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
     function draw(orb,card){
-      orb.style.setProperty('--orb-color',card.color||'#F28B6E');
+      orb.style.setProperty('--orb-color',card.color||'#EBC1A8');
       const inner=document.createElement('div');inner.className='emotion-inner';
       const fallback=()=>{
         inner.replaceChildren();
@@ -1300,7 +1315,7 @@ const SITE_CONFIG = {
 
   // 繪本手帳日曆：從課程卡片讀取日期、名稱、時間、年齡及狀態。
   const events=new Map();
-  const calColors=['#F28B6E','#B9A6E3','#8FCBA6','#8CC9EA','#F7C84F'];
+  const calColors=['#EBC1A8','#E0D1EC','#C7DBC1','#BFDCE5','#E9CF91'];
   const calCourses=Array.from(document.querySelectorAll('.course[data-dates]'));
   const colorFor=card=>getComputedStyle(card).getPropertyValue('--story').trim() || calColors[calCourses.indexOf(card)%calColors.length];
   const readField=(card,label)=>{
