@@ -1442,6 +1442,11 @@ const SITE_CONFIG = {
         actions.appendChild(l);
       }
     });
+    // General group booking inquiry (independent of scheduled private classes).
+    const groupOption = document.createElement('option');
+    groupOption.value = '團體包班';
+    groupOption.textContent = '團體包班';
+    if (!Array.from(select.options).some(opt => opt.value === groupOption.value)) select.appendChild(groupOption);
   }
   buildCourses();
   const v2Age=document.getElementById('v2Age');
