@@ -643,6 +643,27 @@ header.nav{background:rgba(255,254,251,.96);border-bottom:1px solid #E9D9C6;box-
 .mentor-pillar[data-theme="sky"]{--mentor-color:#BFDCE5;--mentor-ink:#486D7B}
 .mentor-pillar.mentor-integrated{background:#FFFDFA;border-color:#E6D8C7}
 .mentor-card-head{background:color-mix(in srgb,var(--mentor-color) 34%,#FFFDFA);border-bottom-color:color-mix(in srgb,var(--mentor-color) 75%,#E6D8C7)}
+
+/* V3 Hero: original V1 cover, retaining V3 CTA design. */
+.hero{padding:clamp(50px,7vw,86px) 0 104px;background:
+  radial-gradient(circle at 8% 18%,rgba(247,200,79,.25) 0 7%,transparent 7.2%),
+  radial-gradient(circle at 92% 24%,rgba(185,166,227,.20) 0 8%,transparent 8.2%),
+  linear-gradient(180deg,#FFF0C9 0%,#FFFAF1 88%)}
+.hero .wrap{gap:clamp(28px,5vw,64px)}
+.hero h1{font-size:clamp(40px,6.2vw,66px);line-height:1.22;letter-spacing:.025em;margin:10px 0 18px;overflow-wrap:normal}
+.hero h1 span{color:var(--coral-d);background:linear-gradient(transparent 72%,rgba(247,200,79,.72) 72%);padding-bottom:3px}
+.hero .tag{color:var(--ink);font-size:clamp(17px,2vw,21px);line-height:1.6}
+.hero .lead{max-width:none;font-size:16px;line-height:2}
+.hero .hero-art .photo{aspect-ratio:4/3;transform:rotate(2deg)}
+.hero .wave{display:block}
+@media(max-width:860px){
+  .hero{padding:36px 0 82px}
+  .hero .wrap{gap:clamp(28px,5vw,64px)}
+  .hero .hero-art{order:-1;max-width:390px}
+  .hero h1{font-size:clamp(38px,10vw,52px)}
+  .hero h1 br{display:inline}
+  .hero h1 span{white-space:normal!important;overflow-wrap:anywhere}
+}
 </style>
 </head>
 <body>
@@ -680,19 +701,17 @@ header.nav{background:rgba(255,254,251,.96);border-bottom:1px solid #E9D9C6;box-
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="cal-kicker">LITTLE STEPS, BIG FEELINGS</span>
-      <h1>陪孩子讀懂心情，<br><span>讓成長多一點勇氣。</span></h1>
-      <p class="tag">每一種情緒，都值得被理解。</p>
-      <p class="lead">用故事陪孩子認識情緒，用藝術陪孩子表達自己。透過繪本、遊戲與自由創作，陪孩子慢慢長出屬於自己的力量。</p>
+      <span class="eyebrow">情緒力 × 創造力</span>
+      <h1>嘻嘻獴獴<br><span style="white-space:nowrap">認識情緒，愛上創作</span></h1>
+      <p class="tag">✨ 用故事陪孩子認識情緒，用藝術陪孩子表達自己 ✨</p>
+      <p class="lead">每個孩子都有無限的潛能，值得被理解、被鼓勵，也有空間去探索與表達。我們用繪本、遊戲、親子互動與多元媒材，把學習變成好玩的事。</p>
       <div class="btns"><a class="btn" href="#courses">找到適合孩子的課程 →</a><a class="btn ghost" data-need="lineUrl" data-href="lineUrl" target="_blank" rel="noopener" hidden>先和老師聊聊</a></div>
-      <p class="v2-hero-note">1.5–10 歲・依課程分齡招生</p>
-      <div class="v2-pills"><span>繪本情緒引導</span><span>自由藝術創作</span><span>小班溫柔陪伴</span></div>
     </div>
     <div class="hero-art">
       <div class="blob" style="width:220px;height:220px;background:var(--sage-l);right:-30px;top:-30px"></div>
       <div class="blob" style="width:120px;height:120px;background:var(--lav-l);left:-20px;bottom:-20px"></div>
       <div class="photo tilt-r" style="z-index:1">
-        <img src="images/class_499418883_4153788364854163_3223879162097148632_n.jpg" alt="老師在桌邊陪伴孩子使用畫筆創作" fetchpriority="high" decoding="async" onerror="this.remove()">
+        
         <svg class="ill" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <rect width="400" height="300" fill="#FFF0C2"/>
           <circle cx="330" cy="60" r="34" fill="#F7C84F" opacity=".7"/>
@@ -704,7 +723,6 @@ header.nav{background:rgba(255,254,251,.96);border-bottom:1px solid #E9D9C6;box-
           <use href="#f-wow" x="230" y="195" width="80" height="80" class="float d1"/>
         </svg>
       </div>
-      <p class="v2-real-caption">真實課堂紀錄・陪伴，是成長的開始。</p>
     </div>
   </div>
   <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30q180 40 360 10t360-10 360 20 360-10v20H0z" fill="#FFF8EC"/></svg>
