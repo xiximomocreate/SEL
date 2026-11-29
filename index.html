@@ -438,10 +438,12 @@ footer .brand svg{background:rgba(255,255,255,.12);box-shadow:none}
 .cal-week.weekend{color:#A66D57}
 .cal-day{min-height:60px;aspect-ratio:1.2;border:2px solid transparent;border-radius:17px;background:transparent;color:#49372F;font:inherit;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;gap:0;transition:background .18s,transform .18s}
 .cal-day:hover{background:#F3EBDD;transform:translateY(-1px)}
-.cal-day.has-course{background:var(--cal-color,#F28B6E);border-color:transparent;color:#49372F}
+.cal-day.has-course,.cal-day.has-holiday{background:var(--cal-color,#E1DEDA);border-color:transparent;color:#49372F}
+.cal-day.has-holiday:not(.has-course){font-weight:600}
+.cal-holiday-note{color:#78675D;background:#E1DEDA;border-radius:12px;padding:8px 12px;font-size:13px;margin:0 0 10px}
 .cal-day[aria-pressed="true"]{outline:2px solid #A78362;outline-offset:-2px}
 .cal-dot{font-size:13px;line-height:1.1;color:#806044;letter-spacing:2px}
-.cal-day:not(.has-course)::after{content:"";height:14px}
+.cal-day:not(.has-course):not(.has-holiday)::after{content:"";height:14px}
 .cal-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 16px;margin-top:22px}
 .cal-legend span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#806B59}
 .cal-legend i{width:10px;height:10px;border-radius:50%;background:var(--cal-color);flex:none}
@@ -1491,6 +1493,12 @@ const SITE_CONFIG = {
   $('#photoPrev').onclick=()=>slide(-1);$('#photoNext').onclick=()=>slide(1);
 
   // 繪本手帳日曆：從課程卡片讀取日期、名稱、時間、年齡及狀態。
+  // DGPA 115/116 official government office calendars: continuous holidays (3+ days).
+  // https://www.dgpa.gov.tw/information?pid=12574&uid=2
+  // https://www.dgpa.gov.tw/information?pid=12983&uid=82
+  const calHolidayColor='#E1DEDA';
+  const calHolidayRanges=[["2026-02-14","2026-02-22","春節連假"],["2026-02-27","2026-03-01","和平紀念日連假"],["2026-04-03","2026-04-06","兒童節及清明節連假"],["2026-05-01","2026-05-03","勞動節連假"],["2026-06-19","2026-06-21","端午節連假"],["2026-09-25","2026-09-28","中秋節及教師節連假"],["2026-10-09","2026-10-11","國慶日連假"],["2026-10-24","2026-10-26","臺灣光復紀念日連假"],["2026-12-25","2026-12-27","行憲紀念日連假"],["2027-01-01","2027-01-03","元旦連假"],["2027-02-04","2027-02-10","春節連假"],["2027-02-27","2027-03-01","和平紀念日連假"],["2027-04-03","2027-04-06","兒童節及清明節連假"],["2027-04-30","2027-05-02","勞動節連假"],["2027-10-09","2027-10-11","國慶日連假"],["2027-10-23","2027-10-25","臺灣光復紀念日連假"],["2027-12-24","2027-12-26","行憲紀念日連假"],["2027-12-31","2028-01-02","元旦連假"]];
+  const holidayFor=date=>calHolidayRanges.find(([start,end])=>date>=start&&date<=end)?.[2]||'';
   const events=new Map();
   const calColors=['#EBC1A8','#E0D1EC','#C7DBC1','#BFDCE5','#E9CF91'];
   const calCourses=Array.from(document.querySelectorAll('.course[data-dates]'));
@@ -1511,6 +1519,10 @@ const SITE_CONFIG = {
     entry.append(dot,document.createTextNode(card.dataset.name||card.querySelector('h3').textContent));
     legend.append(entry);
   });
+  const holidayLegend=document.createElement('span'),holidayDot=document.createElement('i');
+  holidayDot.style.setProperty('--cal-color',calHolidayColor);
+  holidayLegend.append(holidayDot,document.createTextNode('政府公告連續假期'));
+  legend.append(holidayLegend);
   const now=new Date();let year=now.getFullYear(),month=now.getMonth(),selectedDate=null;
   const key=(y,m,d)=>y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
   const upcoming=[...events.keys()].sort().find(d=>d>=key(year,month,now.getDate()));
@@ -1523,6 +1535,8 @@ const SITE_CONFIG = {
     head.append(makeCalEl('strong','',date?Number(date.slice(5,7))+'/'+Number(date.slice(-2))+' 的小小冒險':'這個月的小小冒險'));
     if(date){const reset=makeCalEl('button','cal-reset','整月課程');reset.type='button';reset.addEventListener('click',()=>{selectedDate=null;renderCalendar();});head.append(reset);}
     box.append(head);
+    const holiday=date?holidayFor(date):'';
+    if(holiday)box.append(makeCalEl('p','cal-holiday-note',holiday+'（政府公告連續假期，實際上課依課程資訊）'));
     if(!items.length){const empty=makeCalEl('p','cal-empty');empty.append(makeCalEl('span','','☀'),document.createTextNode(date?'今天留給自由探索的小時光。':'這個月暫時沒有安排課程。'));box.append(empty);return;}
     const grouped=new Map();
     items.forEach(item=>{if(!grouped.has(item.card))grouped.set(item.card,[]);grouped.get(item.card).push(Number(item.date.slice(-2)));});
@@ -1546,17 +1560,18 @@ const SITE_CONFIG = {
     for(let i=0;i<new Date(year,month,1).getDay();i++)grid.append(document.createElement('span'));
     const list=[];
     for(let d=1;d<=new Date(year,month+1,0).getDate();d++){
-      const date=key(year,month,d),cards=events.get(date)||[];
-      const b=makeCalEl('button','cal-day'+(cards.length?' has-course':''),String(d));b.type='button';
-      b.setAttribute('aria-label',date+'，'+cards.length+' 堂課');b.setAttribute('aria-pressed',String(selectedDate===date));
-      if(cards.length){
-        // V3 multi-course color system: equal, hard-edge storybook color segments.
-        const colors=cards.map(colorFor);
+      const date=key(year,month,d),cards=events.get(date)||[],holiday=holidayFor(date);
+      const b=makeCalEl('button','cal-day'+(cards.length?' has-course':'')+(holiday?' has-holiday':''),String(d));b.type='button';
+      b.setAttribute('aria-label',date+(holiday?'，'+holiday:'')+'，'+cards.length+' 堂課');
+      if(holiday)b.title=holiday;b.setAttribute('aria-pressed',String(selectedDate===date));
+      if(cards.length||holiday){
+        // V3 hard-edge color segments: holiday gray plus every scheduled course color.
+        const colors=[...(holiday?[calHolidayColor]:[]),...cards.map(colorFor)];
         const stops=colors.map((color,i)=>color+' '+(i*100/colors.length)+'% '+((i+1)*100/colors.length)+'%');
         b.style.setProperty('--cal-color',colors.length===1?colors[0]:'linear-gradient(to right, '+stops.join(', ')+')');
-        const marker=makeCalEl('span','cal-dot',cards.length>=4?cards.length+' 堂':'✦'.repeat(cards.length));
+        const marker=makeCalEl('span','cal-dot',cards.length>=4?cards.length+' 堂':cards.length?'✦'.repeat(cards.length):'連假');
         marker.setAttribute('aria-hidden','true');
-        if(cards.length>=4)marker.style.letterSpacing='0';
+        if(cards.length>=4||!cards.length)marker.style.letterSpacing='0';
         b.append(marker);
         cards.forEach(card=>list.push({date,card}));
       }
