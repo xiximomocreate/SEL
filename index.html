@@ -451,7 +451,7 @@ footer .brand svg{background:rgba(255,255,255,.12);box-shadow:none}
 .cal-detail-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .cal-detail-head strong{font-size:17px;color:#49372F}
 .cal-reset{border:0;background:transparent;color:#806B59;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
-.cal-details a.cal-event{display:flex;align-items:center;gap:14px;padding:14px;background:#FFFEFB;border:1px solid #E9D9C6;border-radius:20px;text-decoration:none;color:#49372F;transition:transform .18s}
+.cal-details .cal-event{display:flex;align-items:center;gap:14px;padding:14px;background:#FFFEFB;border:1px solid #E9D9C6;border-radius:20px;text-decoration:none;color:#49372F;transition:transform .18s}
 .cal-details a.cal-event:hover{transform:translateY(-2px)}
 .cal-event-date{flex:none;min-width:66px;max-width:100px;min-height:66px;border-radius:15px;background:var(--cal-color);color:#49372F;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:6px;font-weight:800;line-height:1.3;text-align:center}
 .cal-event-date small{font-weight:500;font-size:11px}.cal-event-date b{font-size:16px;overflow-wrap:anywhere}
@@ -463,6 +463,9 @@ footer .brand svg{background:rgba(255,255,255,.12);box-shadow:none}
 .cal-event-status[data-status="closed"]::before{background:#aaa}
 .cal-event-status[data-status="full"]::before{background:#DEAE9B}
 .cal-event-status[data-status="soon"]::before{background:#8CC9EA}
+.cal-event-status[data-status="private"]{color:#A78362}
+.cal-event-status[data-status="private"]::before{background:#EBC1A8}
+.cal-private-event{cursor:default}
 .cal-empty{text-align:center;color:#806B59;background:#FFFEFB;border-radius:20px;padding:22px 10px;font-size:14px}
 .cal-empty span{display:block;color:#C4A06C;font-size:24px}
 .cal-footer{text-align:center;font-style:italic;font-size:12px;color:#967C65;margin-top:20px}
@@ -1491,65 +1494,129 @@ const SITE_CONFIG = {
   function slide(dir){const card=track.querySelector('.moment-card');if(card)track.scrollBy({left:dir*(card.offsetWidth+18),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
   $('#photoPrev').onclick=()=>slide(-1);$('#photoNext').onclick=()=>slide(1);
 
-  // 繪本手帳日曆：從課程卡片讀取日期、名稱、時間、年齡及狀態。
-  // DGPA 115/116 official government office calendars: continuous holidays (3+ days).
+  // V3.2 Unified Calendar: three independent sources, one normalized event index.
+  // Government holiday ranges retained from V3.1 (DGPA 115/116 calendars).
   // https://www.dgpa.gov.tw/information?pid=12574&uid=2
   // https://www.dgpa.gov.tw/information?pid=12983&uid=82
-  const calHolidayColor='#E1DEDA';
   const calHolidayRanges=[["2026-02-14","2026-02-22","春節連假"],["2026-02-27","2026-03-01","和平紀念日連假"],["2026-04-03","2026-04-06","兒童節及清明節連假"],["2026-05-01","2026-05-03","勞動節連假"],["2026-06-19","2026-06-21","端午節連假"],["2026-09-25","2026-09-28","中秋節及教師節連假"],["2026-10-09","2026-10-11","國慶日連假"],["2026-10-24","2026-10-26","臺灣光復紀念日連假"],["2026-12-25","2026-12-27","行憲紀念日連假"],["2027-01-01","2027-01-03","元旦連假"],["2027-02-04","2027-02-10","春節連假"],["2027-02-27","2027-03-01","和平紀念日連假"],["2027-04-03","2027-04-06","兒童節及清明節連假"],["2027-04-30","2027-05-02","勞動節連假"],["2027-10-09","2027-10-11","國慶日連假"],["2027-10-23","2027-10-25","臺灣光復紀念日連假"],["2027-12-24","2027-12-26","行憲紀念日連假"],["2027-12-31","2028-01-02","元旦連假"]];
-  const holidayFor=date=>calHolidayRanges.find(([start,end])=>date>=start&&date<=end)?.[2]||'';
-  const events=new Map();
+  const PRIVATE_CLASSES=[
+    {id:'private-202612-01',name:'家長包班',dates:['2026-12-05','2026-12-12','2026-12-19'],startTime:'10:00',endTime:'12:00',timeLabel:'上午 10:00 – 12:00'}
+  ];
+  const CALENDAR_EVENT_CONFIG={
+    course:{countAsClass:true,clickable:true},
+    holiday:{color:'#E1DEDA',countAsClass:false,clickable:false},
+    private:{color:'#FFE4DB',countAsClass:true,clickable:false,status:'不對外開放報名'}
+  };
   const calColors=['#EBC1A8','#E0D1EC','#C7DBC1','#BFDCE5','#E9CF91'];
-  const calCourses=Array.from(document.querySelectorAll('.course[data-dates]'));
-  const colorFor=card=>getComputedStyle(card).getPropertyValue('--story').trim() || calColors[calCourses.indexOf(card)%calColors.length];
+  const key=(y,m,d)=>y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+  const validDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&!Number.isNaN(Date.parse(d))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d;
+  const uniqueDates=dates=>[...new Set(dates.map(d=>String(d).trim()).filter(validDate))].sort();
   const readField=(card,label)=>{
     const dt=Array.from(card.querySelectorAll('dt')).find(el=>el.textContent.trim()===label);
     return dt&&dt.nextElementSibling?dt.nextElementSibling.textContent.trim():'';
   };
-  const legend=document.getElementById('calLegend');
-  calCourses.forEach((card,i)=>{
-    card.id=card.id||'course-'+(i+1);
-    (card.dataset.dates||'').split(',').map(d=>d.trim()).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).forEach(d=>{
-      if(!events.has(d))events.set(d,[]);
-      events.get(d).push(card);
+  // Parse both 24-hour labels and Chinese AM/PM labels; the display text stays intact.
+  function parseClassTimes(label){
+    const matches=[...label.matchAll(/(上午|下午|早上|晚上|AM|PM)?\s*(\d{1,2}):(\d{2})\s*(AM|PM)?/gi)];
+    let inherited='';
+    const values=matches.map(m=>{
+      const period=(m[1]||m[4]||inherited).toUpperCase();
+      if(m[1]||m[4])inherited=period;
+      let h=Number(m[2]);const min=Number(m[3]);
+      if(period==='下午'||period==='晚上'||period==='PM')h=h%12+12;
+      else if(period==='上午'||period==='早上'||period==='AM')h=h%12;
+      return h>=0&&h<24&&min<60?String(h).padStart(2,'0')+':'+String(min).padStart(2,'0'):null;
     });
-    const entry=document.createElement('span'),dot=document.createElement('i');
-    dot.style.setProperty('--cal-color',colorFor(card));
-    entry.append(dot,document.createTextNode(card.dataset.name||card.querySelector('h3').textContent));
-    legend.append(entry);
-  });
-  const holidayLegend=document.createElement('span'),holidayDot=document.createElement('i');
-  holidayDot.style.setProperty('--cal-color',calHolidayColor);
-  holidayLegend.append(holidayDot,document.createTextNode('政府公告連續假期'));
-  legend.append(holidayLegend);
+    return {startTime:values[0]||null,endTime:values[1]||null};
+  }
+  function normalizePublicCourses(){
+    return Array.from(document.querySelectorAll('.course[data-dates]')).map((card,i)=>{
+      card.id=card.id||'course-'+(i+1);
+      const timeLabel=readField(card,'上課時間');
+      return {id:'public-'+card.id,type:'course',name:card.dataset.name||card.querySelector('h3').textContent,
+        dates:uniqueDates((card.dataset.dates||'').split(',')),...parseClassTimes(timeLabel),timeLabel,
+        color:getComputedStyle(card).getPropertyValue('--story').trim()||calColors[i%calColors.length],
+        status:card.querySelector('.badge')?.textContent||'課程資訊',statusCode:card.dataset.status||'open',
+        ageLabel:readField(card,'適合年齡'),targetId:card.id};
+    });
+  }
+  function normalizeHolidays(){
+    return calHolidayRanges.map(([start,end,name],i)=>{
+      const dates=[];
+      for(let d=new Date(start+'T00:00:00Z');d.toISOString().slice(0,10)<=end;d.setUTCDate(d.getUTCDate()+1))dates.push(d.toISOString().slice(0,10));
+      return {id:'holiday-'+i,type:'holiday',name,dates,startTime:null,endTime:null,timeLabel:'',
+        color:CALENDAR_EVENT_CONFIG.holiday.color,status:'政府公告連續假期'};
+    });
+  }
+  function normalizePrivateClasses(){
+    return PRIVATE_CLASSES.map(p=>({...p,type:'private',dates:uniqueDates(p.dates),
+      color:CALENDAR_EVENT_CONFIG.private.color,status:CALENDAR_EVENT_CONFIG.private.status}));
+  }
+  const calendarEvents=[...normalizePublicCourses(),...normalizeHolidays(),...normalizePrivateClasses()];
+  const eventOrder=(a,b)=>(Number(b.type==='holiday')-Number(a.type==='holiday'))||
+    (a.startTime||'99:99').localeCompare(b.startTime||'99:99')||a.id.localeCompare(b.id);
+  const events=new Map();
+  calendarEvents.forEach(event=>event.dates.forEach(date=>{
+    if(!events.has(date))events.set(date,[]);
+    events.get(date).push(event);
+  }));
+  events.forEach(items=>items.sort(eventOrder));
+  function makeCalEl(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;}
+  function renderLegend(){
+    const legend=document.getElementById('calLegend');legend.replaceChildren();
+    const seen=new Set();
+    function add(name,color){
+      const k=name+'|'+color;if(seen.has(k))return;seen.add(k);
+      const entry=makeCalEl('span',''),dot=makeCalEl('i','');
+      dot.style.setProperty('--cal-color',color);entry.append(dot,document.createTextNode(name));legend.append(entry);
+    }
+    calendarEvents.filter(e=>e.type==='course').forEach(e=>add(e.name,e.color));
+    add('政府公告連續假期',CALENDAR_EVENT_CONFIG.holiday.color);
+    add('家長包班',CALENDAR_EVENT_CONFIG.private.color);
+  }
+  renderLegend();
   const now=new Date();let year=now.getFullYear(),month=now.getMonth(),selectedDate=null;
-  const key=(y,m,d)=>y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
-  const upcoming=[...events.keys()].sort().find(d=>d>=key(year,month,now.getDate()));
+  const upcoming=[...events.keys()].sort().find(d=>d>=key(year,month,now.getDate())&&events.get(d).some(e=>CALENDAR_EVENT_CONFIG[e.type].countAsClass));
   if(upcoming){year=Number(upcoming.slice(0,4));month=Number(upcoming.slice(5,7))-1;}
   const months=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
-  function makeCalEl(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;}
-  function details(date,items){
+  function renderDetails(date,items){
     const box=document.getElementById('calDetails');box.replaceChildren();
     const head=makeCalEl('div','cal-detail-head');
     head.append(makeCalEl('strong','',date?Number(date.slice(5,7))+'/'+Number(date.slice(-2))+' 的小小冒險':'這個月的小小冒險'));
     if(date){const reset=makeCalEl('button','cal-reset','整月課程');reset.type='button';reset.addEventListener('click',()=>{selectedDate=null;renderCalendar();});head.append(reset);}
     box.append(head);
-    const holiday=date?holidayFor(date):'';
-    if(holiday)box.append(makeCalEl('p','cal-holiday-note',holiday+'（政府公告連續假期，實際上課依課程資訊）'));
-    if(!items.length){const empty=makeCalEl('p','cal-empty');empty.append(makeCalEl('span','','☀'),document.createTextNode(date?'今天留給自由探索的小時光。':'這個月暫時沒有安排課程。'));box.append(empty);return;}
     const grouped=new Map();
-    items.forEach(item=>{if(!grouped.has(item.card))grouped.set(item.card,[]);grouped.get(item.card).push(Number(item.date.slice(-2)));});
-    grouped.forEach((dates,card)=>{
-      const a=makeCalEl('a','cal-event');a.href='#'+card.id;a.style.setProperty('--cal-color',colorFor(card));
+    items.forEach(({date,event})=>{
+      if(!grouped.has(event.id))grouped.set(event.id,{event,dates:[]});
+      grouped.get(event.id).dates.push(Number(date.slice(-2)));
+    });
+    const groups=[...grouped.values()].sort((a,b)=>date?eventOrder(a.event,b.event):Math.min(...a.dates)-Math.min(...b.dates)||eventOrder(a.event,b.event));
+    if(!groups.length){const empty=makeCalEl('p','cal-empty');empty.append(makeCalEl('span','','☀'),document.createTextNode(date?'今天留給自由探索的小時光。':'這個月暫時沒有安排課程。'));box.append(empty);return;}
+    groups.forEach(({event,dates})=>{
       const datesSorted=[...new Set(dates)].sort((a,b)=>a-b);
       const consecutive=datesSorted.length>1&&datesSorted.every((n,i)=>i===0||n===datesSorted[i-1]+1);
       const dateLabel=consecutive?datesSorted[0]+'–'+datesSorted[datesSorted.length-1]:datesSorted.join('・');
+      if(event.type==='holiday'){
+        box.append(makeCalEl('p','cal-holiday-note',(date?'':(month+1)+' 月 '+dateLabel+' 日・')+event.name+'（政府公告連續假期，實際上課依課程資訊）'));return;
+      }
+      const clickable=CALENDAR_EVENT_CONFIG[event.type].clickable&&event.targetId;
+      const row=makeCalEl(clickable?'a':'div','cal-event'+(event.type==='private'?' cal-private-event':''));
+      if(clickable)row.href='#'+event.targetId;
+      row.style.setProperty('--cal-color',event.color);
       const dateBox=makeCalEl('div','cal-event-date');dateBox.append(makeCalEl('small','',(month+1)+' 月'),makeCalEl('b','',dateLabel));
       const body=makeCalEl('div','cal-event-body');
-      body.append(makeCalEl('strong','',card.dataset.name||card.querySelector('h3').textContent),makeCalEl('span','cal-event-meta',[readField(card,'上課時間'),readField(card,'適合年齡')].filter(Boolean).join(' ・ ')));
-      const status=makeCalEl('span','cal-event-status',card.querySelector('.badge')?.textContent||'課程資訊');status.dataset.status=card.dataset.status||'open';body.append(status);
-      a.append(dateBox,body,makeCalEl('span','','›'));box.append(a);
+      body.append(makeCalEl('strong','',event.name),makeCalEl('span','cal-event-meta',[event.timeLabel,event.ageLabel].filter(Boolean).join(' ・ ')));
+      const status=makeCalEl('span','cal-event-status',event.type==='private'?'專屬課程・'+event.status:event.status);
+      status.dataset.status=event.type==='private'?'private':event.statusCode;body.append(status);
+      row.append(dateBox,body);
+      if(clickable)row.append(makeCalEl('span','','›'));
+      box.append(row);
     });
+  }
+  function eventBackground(dayEvents){
+    const colors=dayEvents.map(e=>e.color);
+    if(colors.length===1)return colors[0];
+    return 'linear-gradient(to right, '+colors.map((c,i)=>c+' '+(i*100/colors.length)+'% '+((i+1)*100/colors.length)+'%').join(', ')+')';
   }
   function renderCalendar(){
     const heading=document.getElementById('calMonth');
@@ -1559,25 +1626,30 @@ const SITE_CONFIG = {
     for(let i=0;i<new Date(year,month,1).getDay();i++)grid.append(document.createElement('span'));
     const list=[];
     for(let d=1;d<=new Date(year,month+1,0).getDate();d++){
-      const date=key(year,month,d),cards=events.get(date)||[],holiday=holidayFor(date);
-      const b=makeCalEl('button','cal-day'+(cards.length?' has-course':'')+(holiday?' has-holiday':''),String(d));b.type='button';
-      b.setAttribute('aria-label',date+(holiday?'，'+holiday:'')+'，'+cards.length+' 堂課');
-      if(holiday)b.title=holiday;b.setAttribute('aria-pressed',String(selectedDate===date));
-      if(cards.length||holiday){
-        // V3 hard-edge color segments: holiday gray plus every scheduled course color.
-        const colors=[...(holiday?[calHolidayColor]:[]),...cards.map(colorFor)];
-        const stops=colors.map((color,i)=>color+' '+(i*100/colors.length)+'% '+((i+1)*100/colors.length)+'%');
-        b.style.setProperty('--cal-color',colors.length===1?colors[0]:'linear-gradient(to right, '+stops.join(', ')+')');
-        const marker=makeCalEl('span','cal-dot',cards.length>=4?cards.length+' 堂':cards.length?'✦'.repeat(cards.length):'連假');
+      const date=key(year,month,d),dayEvents=events.get(date)||[];
+      const classes=dayEvents.filter(e=>CALENDAR_EVENT_CONFIG[e.type].countAsClass),holidays=dayEvents.filter(e=>e.type==='holiday');
+      const b=makeCalEl('button','cal-day'+(classes.length?' has-course':'')+(holidays.length?' has-holiday':''),String(d));b.type='button';
+      b.setAttribute('aria-label',[date,...holidays.map(e=>e.name),...classes.map(e=>e.name),classes.length+' 堂課'].join('，'));
+      b.setAttribute('aria-pressed',String(selectedDate===date));
+      if(holidays.length)b.title=holidays.map(e=>e.name).join('、');
+      if(dayEvents.length){
+        b.style.setProperty('--cal-color',eventBackground(dayEvents));
+        const count=classes.length,privateOnly=count===1&&classes[0].type==='private';
+        const marker=makeCalEl('span','cal-dot',count>=4?count+' 堂':privateOnly?'包班':count?'✦'.repeat(count):'連假');
         marker.setAttribute('aria-hidden','true');
-        if(cards.length>=4||!cards.length)marker.style.letterSpacing='0';
+        if(count>=4||!count||privateOnly)marker.style.letterSpacing='0';
         b.append(marker);
-        cards.forEach(card=>list.push({date,card}));
+        dayEvents.forEach(event=>list.push({date,event}));
       }
-      b.addEventListener('click',()=>{selectedDate=selectedDate===date?null:date;grid.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',String(selectedDate===date));details(selectedDate,selectedDate?list.filter(item=>item.date===selectedDate):list);});
+      b.addEventListener('click',()=>{
+        selectedDate=selectedDate===date?null:date;
+        grid.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));
+        b.setAttribute('aria-pressed',String(selectedDate===date));
+        renderDetails(selectedDate,selectedDate?list.filter(item=>item.date===selectedDate):list);
+      });
       grid.append(b);
     }
-    details(selectedDate,selectedDate?list.filter(item=>item.date===selectedDate):list);
+    renderDetails(selectedDate,selectedDate?list.filter(item=>item.date===selectedDate):list);
   }
   function changeMonth(delta){const next=new Date(year,month+delta,1);year=next.getFullYear();month=next.getMonth();selectedDate=null;renderCalendar();}
   document.getElementById('calPrev').addEventListener('click',()=>changeMonth(-1));
