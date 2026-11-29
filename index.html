@@ -1549,7 +1549,17 @@ const SITE_CONFIG = {
       const date=key(year,month,d),cards=events.get(date)||[];
       const b=makeCalEl('button','cal-day'+(cards.length?' has-course':''),String(d));b.type='button';
       b.setAttribute('aria-label',date+'，'+cards.length+' 堂課');b.setAttribute('aria-pressed',String(selectedDate===date));
-      if(cards.length){b.style.setProperty('--cal-color',colorFor(cards[0]));b.append(makeCalEl('span','cal-dot','✦'.repeat(Math.min(cards.length,3))));cards.forEach(card=>list.push({date,card}));}
+      if(cards.length){
+        // V3 multi-course color system: equal, hard-edge storybook color segments.
+        const colors=cards.map(colorFor);
+        const stops=colors.map((color,i)=>color+' '+(i*100/colors.length)+'% '+((i+1)*100/colors.length)+'%');
+        b.style.setProperty('--cal-color',colors.length===1?colors[0]:'linear-gradient(to right, '+stops.join(', ')+')');
+        const marker=makeCalEl('span','cal-dot',cards.length>=4?cards.length+' 堂':'✦'.repeat(cards.length));
+        marker.setAttribute('aria-hidden','true');
+        if(cards.length>=4)marker.style.letterSpacing='0';
+        b.append(marker);
+        cards.forEach(card=>list.push({date,card}));
+      }
       b.addEventListener('click',()=>{selectedDate=selectedDate===date?null:date;grid.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',String(selectedDate===date));details(selectedDate,selectedDate?list.filter(item=>item.date===selectedDate):list);});
       grid.append(b);
     }
