@@ -6,7 +6,7 @@
 <link rel="icon" type="image/png" href="images/logo.png">
 <!-- SEO Foundation V3.1 -->
 <title>嘻嘻獴獴｜兒童 SEL 情緒教育・藝術創作・親子課程</title>
-<meta name="description" content="嘻嘻獴獴大腦小手創作，透過繪本、遊戲與藝術創作，陪孩子培養情緒力與創造力。提供淡水、台北兒童 SEL 情緒教育、幼兒藝術創作、感官遊戲及冬令營課程，依課程招收 1.5–10 歲孩子。">
+<meta name="description" content="嘻嘻獴獴大腦小手創作，透過繪本、遊戲與藝術創作，陪孩子培養情緒力與創造力。提供淡水、台北兒童 SEL 情緒教育、幼兒藝術創作、感官遊戲及冬令營課程，依課程招收 1.5–12 歲孩子。">
 <link rel="canonical" href="https://xiximomocreate.github.io/SEL/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
@@ -688,6 +688,7 @@ header.nav{background:rgba(255,254,251,.96);border-bottom:1px solid #E9D9C6;box-
 #courses .course[data-story="sage"]{--story:#C7DBC1;--story-ink:#526F4D}
 #courses .course[data-story="sky"]{--story:#BFDCE5;--story-ink:#486D7B}
 #courses .course[data-story="lav"]{--story:#E0D1EC;--story-ink:#756184}
+#courses .course[data-story="wheat"]{--story:#E7CF91;--story-ink:#826B32}
 #courses .course-head .badge{background:#FFFDFA}
 #courses .course .desc{color:#705E50}
 #courses .course .actions .btn:not(.line){background:var(--story);color:#49372F}
@@ -932,11 +933,12 @@ header.nav{background:rgba(255,254,251,.96);border-bottom:1px solid #E9D9C6;box-
       <p class="lead">點選「我要報名」會自動帶入課程，再填寫簡單資料即可。名額有限，建議儘早報名。</p>
     </div>
 
-    <div class="v2-age-filter" aria-label="依年齡篩選課程"><label for="v2Age">孩子目前幾歲？</label><select id="v2Age"><option value="">所有年齡</option><option value="1.5">1.5 歲</option><option value="2">2 歲</option><option value="2.5">2.5 歲</option><option value="3">3 歲</option><option value="3.5">3.5 歲</option><option value="4">4 歲</option><option value="4.5">4.5 歲</option><option value="5">5 歲</option><option value="5.5">5.5 歲</option><option value="6">6 歲</option><option value="6.5">6.5 歲</option><option value="7">7 歲</option><option value="7.5">7.5 歲</option><option value="8">8 歲</option><option value="8.5">8.5 歲</option><option value="9">9 歲</option><option value="9.5">9.5 歲</option><option value="10">10 歲</option></select><p id="v2AgeResult" role="status">顯示所有課程</p></div><div class="course-grid" id="courseGrid">
+    <div class="v2-age-filter" aria-label="依年齡篩選課程"><label for="v2Age">孩子目前幾歲？</label><select id="v2Age"><option value="">所有年齡</option><option value="1.5">1.5 歲</option><option value="2">2 歲</option><option value="2.5">2.5 歲</option><option value="3">3 歲</option><option value="3.5">3.5 歲</option><option value="4">4 歲</option><option value="4.5">4.5 歲</option><option value="5">5 歲</option><option value="5.5">5.5 歲</option><option value="6">6 歲</option><option value="6.5">6.5 歲</option><option value="7">7 歲</option><option value="7.5">7.5 歲</option><option value="8">8 歲</option><option value="8.5">8.5 歲</option><option value="9">9 歲</option><option value="9.5">9.5 歲</option><option value="10">10 歲</option><option value="11">11 歲</option><option value="12">12 歲</option></select><p id="v2AgeResult" role="status">顯示所有課程</p></div><div class="course-grid" id="courseGrid">
       <!-- ==================== 課程清單 ====================
            複製一整塊 <article>…</article> 就能新增課程。
            data-status：open 報名中 / soon 即將開放 / full 額滿 / closed 已結束
            data-theme ：sun / sage / sky / lav / coral（卡片顏色）
+           data-external-url：外部課程官方網址（不加入本站 LINE 報名選單）
            data-form  ：（選填）這門課專屬的 Google 表單網址，沒填就用 SITE_CONFIG 的
            ================================================== -->
 
@@ -1026,7 +1028,7 @@ header.nav{background:rgba(255,254,251,.96);border-bottom:1px solid #E9D9C6;box-
 
       <article class="course" data-status="open" data-theme="sun" data-story="lav" data-name="寶寶 SEL情緒七感遊戲(體驗班)" data-dates="2027-02-22" data-age-min="1.5" data-age-max="3">
         <div class="course-head">
-          <div class="story-top"><span class="story-chapter">CHAPTER 04</span><svg class="story-art" viewBox="0 0 100 90" aria-hidden="true"><path d="M14 65Q-1 47 16 36Q14 18 34 20Q47 5 61 20Q83 14 85 35Q103 52 83 68Z" fill="#FFF8E9" stroke="#A798B3" stroke-width="2"/><circle cx="35" cy="45" r="2.5" fill="#806B79"/><circle cx="63" cy="45" r="2.5" fill="#806B79"/><path d="M44 51Q49 57 55 51" fill="none" stroke="#806B79" stroke-width="2" stroke-linecap="round"/><ellipse cx="28" cy="53" rx="6" ry="3" fill="#E6B3A0"/><ellipse cx="70" cy="53" rx="6" ry="3" fill="#E6B3A0"/><path d="M16 76l-3 7M43 76l-3 7M70 76l-3 7" stroke="#A7C9D6" stroke-width="3" stroke-linecap="round"/></svg></div>
+          <div class="story-top"><span class="story-chapter">CHAPTER 05</span><svg class="story-art" viewBox="0 0 100 90" aria-hidden="true"><path d="M14 65Q-1 47 16 36Q14 18 34 20Q47 5 61 20Q83 14 85 35Q103 52 83 68Z" fill="#FFF8E9" stroke="#A798B3" stroke-width="2"/><circle cx="35" cy="45" r="2.5" fill="#806B79"/><circle cx="63" cy="45" r="2.5" fill="#806B79"/><path d="M44 51Q49 57 55 51" fill="none" stroke="#806B79" stroke-width="2" stroke-linecap="round"/><ellipse cx="28" cy="53" rx="6" ry="3" fill="#E6B3A0"/><ellipse cx="70" cy="53" rx="6" ry="3" fill="#E6B3A0"/><path d="M16 76l-3 7M43 76l-3 7M70 76l-3 7" stroke="#A7C9D6" stroke-width="3" stroke-linecap="round"/></svg></div>
           <p class="story-tagline">用小手探索世界</p>
           <span class="badge">報名中</span>
           <h3>寶寶 SEL情緒七感遊戲(體驗班)</h3>
@@ -1042,6 +1044,50 @@ header.nav{background:rgba(255,254,251,.96);border-bottom:1px solid #E9D9C6;box-
           </dl>
           <p class="desc">專為寶寶設計，透過感官、遊戲來感受情緒。</p>
           <div class="actions"></div>
+        </div>
+      </article>
+
+      <article class="course" data-status="open" data-theme="sun" data-story="wheat" data-name="2027 SEL 情緒探險營" data-dates="2027-01-21,2027-01-22" data-age-min="6" data-age-max="12" data-external-url="https://www.sce.pccu.edu.tw/courses/3KS3B6010">
+        <div class="course-head">
+          <div class="story-top"><span class="story-chapter">CHAPTER 06</span><svg class="story-art" viewBox="0 0 100 90" aria-hidden="true"><circle cx="36" cy="34" r="19" fill="#EBC1A8"/><circle cx="30" cy="30" r="3" fill="#49372F"/><circle cx="42" cy="30" r="3" fill="#49372F"/><path d="M28 39Q36 48 44 39" stroke="#49372F" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="65" cy="57" r="22" fill="#C7DBC1"/><path d="M51 53q5 6 10 0m8 0q5 6 10 0m-19 10q5 6 10 0" stroke="#526F4D" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M72 8l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#F7C84F"/></svg></div>
+          <p class="story-tagline">種下勇氣的種子</p>
+          <span class="badge">文大課程</span>
+          <h3>2027 SEL 情緒探險營</h3>
+        </div>
+        <div class="course-body">
+          <dl>
+            <dt>適合年齡</dt><dd>國小一至六年級</dd>
+            <dt>上課日期</dt><dd>2027/1/21（四）– 1/22（五）</dd>
+            <dt>上課時間</dt><dd>09:00 – 16:00</dd>
+            <dt>上課地點</dt><dd>文大推廣教育部・台北建國</dd>
+            <dt>授課師資</dt><dd>台灣向日葵社會親子關懷教育成長協會專業師資團</dd>
+            <dt>課程費用</dt><dd>NT$5,200（材料費另計 NT$250）（優惠依官方公告）</dd>
+            <dt>報名方式</dt><dd>電話或臨櫃報名</dd>
+          </dl>
+          <p class="desc">透過遊戲、手作與團隊探索，陪孩子辨識與調節情緒、練習表達界線及友善互動，培養面對挑戰的勇氣。</p>
+          <div class="actions"><a class="btn" href="https://www.sce.pccu.edu.tw/courses/3KS3B6010" target="_blank" rel="noopener">官方課程資訊</a></div>
+        </div>
+      </article>
+
+      <article class="course" data-status="open" data-theme="sage" data-story="sage" data-name="SEL 幼兒七感情緒探索班" data-dates="2027-01-09,2027-01-16,2027-01-23,2027-01-30" data-age-min="2" data-age-max="5" data-external-url="https://m.sce.pccu.edu.tw/class_detail?id=0KZ8B6010">
+        <div class="course-head">
+          <div class="story-top"><span class="story-chapter">CHAPTER 07</span><svg class="story-art" viewBox="0 0 100 90" aria-hidden="true"><path d="M50 83V43" stroke="#526F4D" stroke-width="5" stroke-linecap="round"/><ellipse cx="37" cy="69" rx="15" ry="7" fill="#8FCBA6" transform="rotate(35 37 69)"/><ellipse cx="64" cy="65" rx="15" ry="7" fill="#8FCBA6" transform="rotate(-35 64 65)"/><ellipse cx="50" cy="13" rx="8" ry="13" fill="#F7C84F" transform="rotate(0 50 35)"/><ellipse cx="50" cy="13" rx="8" ry="13" fill="#F7C84F" transform="rotate(45 50 35)"/><ellipse cx="50" cy="13" rx="8" ry="13" fill="#F7C84F" transform="rotate(90 50 35)"/><ellipse cx="50" cy="13" rx="8" ry="13" fill="#F7C84F" transform="rotate(135 50 35)"/><ellipse cx="50" cy="13" rx="8" ry="13" fill="#F7C84F" transform="rotate(180 50 35)"/><ellipse cx="50" cy="13" rx="8" ry="13" fill="#F7C84F" transform="rotate(225 50 35)"/><ellipse cx="50" cy="13" rx="8" ry="13" fill="#F7C84F" transform="rotate(270 50 35)"/><ellipse cx="50" cy="13" rx="8" ry="13" fill="#F7C84F" transform="rotate(315 50 35)"/><circle cx="50" cy="35" r="17" fill="#EBC1A8"/><circle cx="44" cy="32" r="2.5" fill="#49372F"/><circle cx="56" cy="32" r="2.5" fill="#49372F"/><path d="M43 40q7 9 14 0" fill="none" stroke="#49372F" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+          <p class="story-tagline">讓小小感受慢慢開花</p>
+          <span class="badge">文大課程</span>
+          <h3>SEL 幼兒七感情緒探索班</h3>
+        </div>
+        <div class="course-body">
+          <dl>
+            <dt>適合年齡</dt><dd>2–5 歲</dd>
+            <dt>上課日期</dt><dd>2027/1/9 – 1/30（每週六）</dd>
+            <dt>上課時間</dt><dd>13:00 – 14:10</dd>
+            <dt>上課地點</dt><dd>文大推廣教育部・台北建國</dd>
+            <dt>授課師資</dt><dd>嘻嘻老師、冰淇淋老師、小璦老師（專業師資群）</dd>
+            <dt>課程費用</dt><dd>NT$3,800（材料費另計 NT$200／人）（優惠依官方公告）</dd>
+            <dt>報名方式</dt><dd>文大官方報名</dd>
+          </dl>
+          <p class="desc">透過繪本、七感探索、音樂律動與親子共學，陪孩子在遊戲中認識感受、練習友善互動與自我調節，培養情緒力與自信。</p>
+          <div class="actions"><a class="btn" href="https://m.sce.pccu.edu.tw/class_detail?id=0KZ8B6010" target="_blank" rel="noopener">官方課程資訊</a></div>
         </div>
       </article>
 
@@ -1337,6 +1383,18 @@ const SITE_CONFIG = {
       const status = card.dataset.status || 'open';
       const actions = $('.actions', card);
       actions.innerHTML = '';
+
+      // External provider courses use their official registration channel.
+      if (card.dataset.externalUrl) {
+        const external = document.createElement('a');
+        external.className = 'btn';
+        external.href = card.dataset.externalUrl;
+        external.target = '_blank';
+        external.rel = 'noopener';
+        external.textContent = '官方課程資訊';
+        actions.appendChild(external);
+        return;
+      }
 
       if (status !== 'closed') {
         const opt = document.createElement('option');
