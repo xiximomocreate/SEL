@@ -724,6 +724,39 @@ header.nav{background:rgba(255,254,251,.96);border-bottom:1px solid #E9D9C6;box-
   .hero h1 br{display:inline}
   .hero h1 span{white-space:normal!important;overflow-wrap:anywhere}
 }
+
+/* V3.3 Privacy by Design — native disclosure, no tracking dependencies. */
+footer .footer-privacy{max-width:680px;margin:28px auto 24px;padding:28px clamp(16px,4vw,32px);border:1px solid #E6D8C7;border-radius:26px;background:#FFFAF1;color:#49372F;text-align:center}
+.footer-privacy p{opacity:1;color:#78675D;line-height:1.75;margin:0}
+.privacy-trust{display:flex;align-items:center;justify-content:center;gap:8px;color:#526F4D}
+.privacy-trust svg{width:22px;height:22px;flex:none}
+.privacy-trust p{color:#526F4D;font-weight:700}
+.footer-privacy .privacy-intro{font-size:13px;margin:8px 0 16px}
+.privacy-details{scroll-margin-top:100px}
+.privacy-details summary{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;cursor:pointer;list-style:none;padding:10px 8px;color:#875D48;font-size:14px;font-weight:700;min-height:44px}
+.privacy-details summary::-webkit-details-marker{display:none}
+.privacy-details summary:focus-visible,.privacy-contact:focus-visible{outline:2px solid #875D48;outline-offset:3px;border-radius:8px}
+.privacy-details summary span{font-size:12px;font-weight:500}
+.privacy-chevron{width:16px;height:16px;transition:transform .2s}
+.privacy-details[open] .privacy-chevron{transform:rotate(180deg)}
+.privacy-content{text-align:left;background:#FFFEFB;border:1px solid #E6D8C7;border-radius:20px;padding:clamp(16px,4vw,26px);margin-top:10px}
+.privacy-content h3{font-size:19px;color:#49372F;margin:0 0 8px}
+.privacy-content p{font-size:13.5px}
+.privacy-item{display:flex;align-items:flex-start;gap:12px;margin-top:18px}
+.privacy-item:first-of-type{border-top:1px solid #E6D8C7;padding-top:18px}
+.privacy-icon{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:12px;background:#E1F3E7;color:#526F4D}
+.privacy-icon svg{width:21px;height:21px}
+.privacy-item h4{font-size:14px;color:#49372F;margin:0 0 4px}
+.privacy-contact{display:inline-block;color:#526F4D;font-weight:700;font-size:13px;margin-top:6px;text-decoration:underline}
+.privacy-contact[hidden]{display:none}
+.privacy-content .privacy-date{margin-top:18px;font-size:11px;color:#78675D}
+.privacy-philosophy{margin-top:22px;padding-top:24px;border-top:1px solid #E6D8C7}
+.privacy-heart{display:block;color:#875D48;margin:auto auto 8px;width:32px;height:32px}
+.privacy-heart svg{width:100%;height:100%}
+.privacy-kicker{display:block;color:#875D48;font-size:10px;font-weight:700;letter-spacing:.18em}
+.footer-privacy .privacy-message{font-size:clamp(16px,3.5vw,21px);font-weight:700;color:#49372F;margin:9px 0 14px;line-height:1.85}
+.footer-privacy .privacy-values{font-size:11px;color:#78675D;line-height:1.6}
+@media(prefers-reduced-motion:reduce){.privacy-chevron{transition:none}}
 </style>
 </head>
 <body>
@@ -1299,6 +1332,29 @@ header.nav{background:rgba(255,254,251,.96);border-bottom:1px solid #E9D9C6;box-
       <a data-need="lineUrl" data-href="lineUrl" target="_blank" rel="noopener" hidden>LINE</a>
     </div>
     </div>
+    <section class="footer-privacy" aria-label="隱私友善設計">
+      <div class="privacy-trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3 8 8 10 5-2 8-5 8-10V6l-8-3Z"/><path d="m8 12 3 3 5-6"/></svg><p>重視每一份信任，也珍惜每一份隱私。</p></div>
+      <p class="privacy-intro">本站不主動使用廣告或訪客行為追蹤工具。</p>
+      <details id="privacy" class="privacy-details">
+        <summary>隱私權聲明 <span lang="en">Privacy Notice</span><svg class="privacy-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="privacy-content">
+          <h3>關於你的隱私</h3>
+          <p>我們希望這裡是一個單純、溫暖的資訊交流空間，讓家長安心認識我們的教育理念與課程。</p>
+          <div class="privacy-item"><span class="privacy-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3 8 8 10 5-2 8-5 8-10V6l-8-3Z"/><path d="m8 12 3 3 5-6"/></svg></span><div><h4>不主動追蹤</h4><p>本站未導入 Google Analytics、廣告追蹤或訪客行為分析 Cookie。</p></div></div>
+          <div class="privacy-item"><span class="privacy-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 9h6M9 13h6M9 17h4"/></svg></span><div><h4>課程報名資料</h4><p>報名表單資料在瀏覽器端整理，透過 LINE 由家長自行傳送給老師；本站未設置報名資料庫。老師收到的資料用於聯繫、課程安排及報名相關事宜。</p></div></div>
+          <div class="privacy-item"><span class="privacy-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4h7v7M20 4l-9 9"/><path d="M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg></span><div><h4>第三方服務</h4><p>本站使用 GitHub Pages、Google Fonts、Google Drive 與 YouTube，並提供 LINE、社群及合作機構連結。這些服務可能依自身隱私政策處理連線資訊或使用 Cookie；本站不保證第三方服務完全不使用 Cookie。</p></div></div>
+          <div class="privacy-item"><span class="privacy-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 4.8 13C-1 7 7 2 12 8c5-6 13-1 7.2 5Z"/></svg></span><div><h4>尊重孩子與家庭</h4><p>我們重視孩子及家長的個人資訊，不將報名資料傳送至本站的廣告追蹤工具。若對課程照片或個人資料使用有疑問，歡迎與老師聯繫。</p></div></div>
+          <div class="privacy-item"><span class="privacy-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 14-4Z"/><path d="M8 11h8"/></svg></span><div><h4>聯繫我們</h4><p>如需詢問個人資料的使用、查閱、更正或刪除，歡迎透過官方 LINE 與我們聯繫。</p><a class="privacy-contact" data-need="lineUrl" data-href="lineUrl" target="_blank" rel="noopener" hidden>官方 LINE 聯繫</a></div></div>
+          <p class="privacy-date">最後更新：2026/11/30</p>
+        </div>
+      </details>
+      <div class="privacy-philosophy">
+        <span class="privacy-heart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 4.8 13C-1 7 7 2 12 8c5-6 13-1 7.2 5Z"/></svg></span>
+        <span class="privacy-kicker" lang="en">PRIVACY BY DESIGN</span>
+        <p class="privacy-message">我們在乎的是孩子的成長，<br>而不是你的瀏覽足跡。</p>
+        <p class="privacy-values" lang="en">Privacy First · Content First · Human Connection</p>
+      </div>
+    </section>
     <p class="copy">© <span id="yr">2027</span> 嘻嘻獴獴 大腦小手創作．All rights reserved.</p>
   </div>
 </footer><nav class="v2-sticky" aria-label="快速聯繫"><a class="v2-sticky-line" data-need="lineUrl" data-href="lineUrl" target="_blank" rel="noopener" hidden>LINE 詢問</a><a class="v2-sticky-course" href="#courses">找到適合的課程 →</a></nav>
