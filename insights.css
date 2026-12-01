@@ -36,3 +36,7 @@
 .insights-page .insight-course-cta{display:flex;justify-content:center;margin:28px 0 8px}
 .insights-page .insight-course-cta .insight-link{background:#C7DBC1;color:#49372F;padding:14px 28px;border-radius:99px;font-weight:700;text-align:center;transition:background .2s}
 .insights-page .insight-course-cta .insight-link:hover{background:#B7D0B1}
+
+/* V3.4 Editorial Illustration — Chapter 03, content-first */
+.insights-page #ch3 .editorial-illustration{display:flex;align-items:center;justify-content:center;min-width:0;margin:0 0 14px;}
+.insights-page #ch3 .editorial-illustration svg{display:block;width:min(180px,100%);height:auto;aspect-ratio:3/2;flex:none;}
