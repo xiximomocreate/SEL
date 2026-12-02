@@ -249,12 +249,6 @@ form textarea{min-height:90px;resize:vertical}
 .video{background:var(--sun-l)}
 .video-box{max-width:760px;margin:34px auto 0;border-radius:var(--radius);overflow:hidden;border:6px solid #fff;box-shadow:var(--shadow);aspect-ratio:16/9;background:#000}
 .video-box iframe{width:100%;height:100%;border:0}
-footer{background:var(--ink);color:#F4E8DA;padding:54px 0 30px;text-align:center}
-footer .brand{justify-content:center;color:#fff;margin-bottom:8px}
-footer p{font-size:14.5px;opacity:.85}
-.social{display:flex;gap:12px;justify-content:center;margin:20px 0}
-.social a{padding:7px 20px;border-radius:99px;border:2px solid rgba(255,255,255,.4);text-decoration:none;font-size:14.5px;font-weight:700;transition:.2s}
-.social a:hover{background:var(--sun);color:var(--ink);border-color:var(--sun)}
 .copy{margin-top:22px;font-size:13px!important;opacity:.6!important}
 [hidden]{display:none!important}
 
@@ -365,8 +359,6 @@ form input:focus,form select:focus,form textarea:focus{border-color:var(--coral)
 .quote{line-height:1.85}
 .video{background:linear-gradient(135deg,#FFF1C9,#FFF8E7)}
 .video-box{border-radius:30px;border:8px solid #fff}
-footer{background:#49372F}
-footer .brand svg{background:rgba(255,255,255,.12);box-shadow:none}
 
 /* 手機：保留呼吸感、按鈕好點選 */
 @media(max-width:860px){
@@ -476,14 +468,7 @@ footer .brand svg{background:rgba(255,255,255,.12);box-shadow:none}
 .yt-story{max-width:650px;margin:20px auto 0;color:var(--ink-soft);font-size:16px;line-height:2;letter-spacing:.025em}
 .yt-story p+p{margin-top:12px}
 .yt-story p:last-child{color:#875B46;font-weight:500}
-.footer-community{max-width:680px;margin:28px auto 0;padding:24px 12px 6px;border-top:1px dashed rgba(255,248,236,.25)}
-.footer-kicker{display:block;font-size:10px;letter-spacing:.2em;color:#E9C58A;margin-bottom:8px}
-.footer-community h3{font-size:20px;color:#FFF8EC;margin-bottom:6px}
-.footer-community .social{flex-wrap:wrap;gap:10px}
-.footer-community .social a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px}
-.social-symbol{width:18px;height:18px;flex:none}
-.fb-symbol{font-family:Arial,sans-serif;font-size:22px;font-weight:900;line-height:18px}
-@media(max-width:480px){.yt-story{font-size:15px;letter-spacing:0}.footer-community .social a{padding:7px 14px}}
+@media(max-width:480px){.yt-story{font-size:15px;letter-spacing:0}}
 /* Storybook Courses — 繪本故事卡 */
 #courses{background:#FFFAF1}
 #courses .story-subtitle{margin:12px auto 8px;color:#90765E;font-size:18px;letter-spacing:.04em}
@@ -727,42 +712,11 @@ header.nav{background:rgba(255,254,251,.96);border-bottom:1px solid #E9D9C6;box-
   .hero h1 span{white-space:normal!important;overflow-wrap:anywhere}
 }
 
-/* V3.3 Privacy by Design — native disclosure, no tracking dependencies. */
-footer .footer-privacy{max-width:680px;margin:28px auto 24px;padding:28px clamp(16px,4vw,32px);border:1px solid #E6D8C7;border-radius:26px;background:#FFFAF1;color:#49372F;text-align:center}
-.footer-privacy p{opacity:1;color:#78675D;line-height:1.75;margin:0}
-.privacy-trust{display:flex;align-items:center;justify-content:center;gap:8px;color:#526F4D}
-.privacy-trust svg{width:22px;height:22px;flex:none}
-.privacy-trust p{color:#526F4D;font-weight:700}
-.footer-privacy .privacy-intro{font-size:13px;margin:8px 0 16px}
-.privacy-details{scroll-margin-top:100px}
-.privacy-details summary{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;cursor:pointer;list-style:none;padding:10px 8px;color:#875D48;font-size:14px;font-weight:700;min-height:44px}
-.privacy-details summary::-webkit-details-marker{display:none}
-.privacy-details summary:focus-visible,.privacy-contact:focus-visible{outline:2px solid #875D48;outline-offset:3px;border-radius:8px}
-.privacy-details summary span{font-size:12px;font-weight:500}
-.privacy-chevron{width:16px;height:16px;transition:transform .2s}
-.privacy-details[open] .privacy-chevron{transform:rotate(180deg)}
-.privacy-content{text-align:left;background:#FFFEFB;border:1px solid #E6D8C7;border-radius:20px;padding:clamp(16px,4vw,26px);margin-top:10px}
-.privacy-content h3{font-size:19px;color:#49372F;margin:0 0 8px}
-.privacy-content p{font-size:13.5px}
-.privacy-item{display:flex;align-items:flex-start;gap:12px;margin-top:18px}
-.privacy-item:first-of-type{border-top:1px solid #E6D8C7;padding-top:18px}
-.privacy-icon{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:12px;background:#E1F3E7;color:#526F4D}
-.privacy-icon svg{width:21px;height:21px}
-.privacy-item h4{font-size:14px;color:#49372F;margin:0 0 4px}
-.privacy-contact{display:inline-block;color:#526F4D;font-weight:700;font-size:13px;margin-top:6px;text-decoration:underline}
-.privacy-contact[hidden]{display:none}
-.privacy-content .privacy-date{margin-top:18px;font-size:11px;color:#78675D}
-.privacy-philosophy{margin-top:22px;padding-top:24px;border-top:1px solid #E6D8C7}
-.privacy-heart{display:block;color:#875D48;margin:auto auto 8px;width:32px;height:32px}
-.privacy-heart svg{width:100%;height:100%}
-.privacy-kicker{display:block;color:#875D48;font-size:10px;font-weight:700;letter-spacing:.18em}
-.footer-privacy .privacy-message{font-size:clamp(16px,3.5vw,21px);font-weight:700;color:#49372F;margin:9px 0 14px;line-height:1.85}
-.footer-privacy .privacy-values{font-size:11px;color:#78675D;line-height:1.6}
-@media(prefers-reduced-motion:reduce){.privacy-chevron{transition:none}}
 </style>
 <link rel="stylesheet" href="insights.css">
 <style>@media(max-width:1240px){.nav .menu-btn{display:block}.nav ul{display:none;position:absolute;top:74px;left:0;right:0;flex-direction:column;background:var(--cream);padding:14px 20px;align-items:stretch;text-align:center}.nav ul.open{display:flex}}</style>
 <link rel="stylesheet" href="mindful.css">
+<link rel="stylesheet" href="site-footer.css">
 </head>
 <body>
 
@@ -1327,17 +1281,16 @@ footer .footer-privacy{max-width:680px;margin:28px auto 24px;padding:28px clamp(
 
 <footer>
   <div class="wrap">
-    <div class="brand"><img class="brand-logo" src="images/logo-2.png" alt="" width="48" height="48">嘻嘻獴獴</div>
-    <p>用故事陪孩子認識情緒，用藝術陪孩子表達自己</p>
-    <div class="footer-community">
-      <span class="footer-kicker">STAY CONNECTED</span>
-      <h3>嘻嘻獴獴大腦小手創作</h3>
-      <p>一起收藏孩子的成長與創作時光。</p>
-    <div class="social">
+    <div class="footer-brand-social">
+      <div class="footer-identity">
+        <div class="brand"><img class="brand-logo" src="images/logo-2.png" alt="" width="48" height="48">嘻嘻獴獴大腦小手創作</div>
+        <p>用故事陪孩子認識情緒，用藝術陪孩子表達自己</p>
+      </div>
+      <div class="social" aria-label="官方社群">
       <a data-need="facebook" data-href="facebook" target="_blank" rel="noopener" hidden><span class="social-symbol fb-symbol" aria-hidden="true">f</span>Facebook</a>
       <a data-need="instagram" data-href="instagram" target="_blank" rel="noopener" hidden><svg class="social-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
-      <a data-need="youtube" data-href="youtube" target="_blank" rel="noopener" hidden>YouTube</a>
-      <a data-need="lineUrl" data-href="lineUrl" target="_blank" rel="noopener" hidden>LINE</a>
+      <a data-need="youtube" data-href="youtube" target="_blank" rel="noopener" hidden><svg class="social-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3Z" fill="currentColor" stroke="none"/></svg>YouTube</a>
+      <a data-need="lineUrl" data-href="lineUrl" target="_blank" rel="noopener" hidden><svg class="social-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11c0 5-5 9-11 10l1-4C6 17 3 15 3 11a9 7 0 0 1 18 0Z"/><path d="M8 11h8"/></svg>LINE</a>
     </div>
     </div>
     <section class="footer-privacy" aria-label="隱私友善設計">
