@@ -62,3 +62,12 @@
 .life-story-page .endnote h3{font-size:16px;margin:18px 0 8px}
 .life-story-page .endnote p,.life-story-page .endnote .meta{font-size:15px;color:#78675D}
 .life-story-page .endnote .card{background:#FFFAF1;margin-top:8px}
+
+/* Option B: unified warm cards + per-article theme pills on VOL. 02–05. Hub rainbow cards stay unchanged. */
+.life-story-page.vol-02{--theme-pill-bg:#FFE4DB;--theme-pill-border:#C98B70;--theme-pill-ink:#49372F}
+.life-story-page.vol-03{--theme-pill-bg:#E1F3E7;--theme-pill-border:#3F5E4B;--theme-pill-ink:#274133}
+.life-story-page.vol-04{--theme-pill-bg:#E2F3FB;--theme-pill-border:#4E869E;--theme-pill-ink:#234759}
+.life-story-page.vol-05{--theme-pill-bg:#EEE8FA;--theme-pill-border:#7E66A3;--theme-pill-ink:#413354}
+.life-story-page #moments .card,.life-story-page #games .grid .card{background:#F6F2EA;border:1px solid #E5DDD0}
+.life-story-page .card-pill{display:inline-block;margin:0 0 10px;padding:3px 11px;border:1px solid var(--theme-pill-border);border-radius:999px;background:var(--theme-pill-bg);color:var(--theme-pill-ink);font-size:12.5px;font-weight:700;line-height:1.45;letter-spacing:.02em}
+.life-story-page .card-pill-bonus{border-style:dashed}
