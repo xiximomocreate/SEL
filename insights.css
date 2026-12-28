@@ -21,3 +21,10 @@
 .insights-page .series-nav{margin-top:28px;padding:22px;border:1px solid #E6D8C7;border-radius:20px;background:#FFFEFB}
 .insights-page .series-nav strong{display:block;margin-bottom:8px}
 .insights-page .series-nav a,.insights-page .series-nav .meta{display:inline-block;margin:4px 16px 4px 0}
+
+/* Article hero cards reuse CHAPTER 03 pastel fills and existing story-card borders. */
+.insights-page .insight-panel.peach{background:#FFE4DB;border-color:#EBC1A8}
+.insights-page .insight-panel.sage{background:#E1F3E7;border-color:#C7DBC1}
+.insights-page .insight-panel.sky{background:#E2F3FB;border-color:#BFDCE5}
+.insights-page .insight-panel.lav{background:#EEE8FA;border-color:#E0D1EC}
+.insights-page .insight-panel.peach p,.insights-page .insight-panel.peach .meta{color:#49372F}
