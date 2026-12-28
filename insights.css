@@ -23,22 +23,24 @@
 .insights-page .series-nav-kicker{font-size:13px;color:#6B5C54;font-weight:700}
 .insights-page .series-nav a.series-nav-back{color:#3F5E4B;font-weight:600;font-size:13px;text-decoration:none}
 .insights-page .series-nav a.series-nav-back:hover{color:#2F4738}
-.insights-page .series-nav-pills{display:flex;flex-wrap:wrap;gap:10px}
-.insights-page .series-pill{display:inline-flex;align-items:center;gap:6px;max-width:100%;background:#F6F2EA;border:1px solid #E5DDD0;color:#4A3E37;border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:600;text-decoration:none;line-height:1.4}
+.insights-page .series-nav-pills{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.insights-page .series-nav-pills>:nth-child(-n+3){grid-column:span 2}
+.insights-page .series-nav-pills>:nth-child(n+4){grid-column:span 3}
+.insights-page .series-pill{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;width:100%;max-width:100%;background:#F6F2EA;border:1px solid #E5DDD0;color:#4A3E37;border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:600;text-decoration:none;line-height:1.4;text-align:center}
 .insights-page a.series-pill{color:#4A3E37;text-decoration:none}
 .insights-page a.series-pill:hover{background:#EFE8DC;border-color:#D7CCBA;color:#4A3E37}
 .insights-page .series-vol{font-size:11.5px;font-weight:700;opacity:.72}
 .insights-page .series-now-badge{font-size:11px;padding:1px 7px;border-radius:999px;color:#FFF;font-weight:700;line-height:1.4}
 .insights-page .series-pill-current{border-width:1.5px}
 .insights-page .series-pill-vol02{background:#FFE4DB;border:1.5px solid #C98B70;color:#49372F}
-.insights-page .series-pill-vol02 .series-now-badge{background:#B36E52}
+.insights-page .series-pill-vol02 .series-now-badge{background:#934F35}
 .insights-page .series-pill-vol03{background:#E1F3E7;border:1.5px solid #3F5E4B;color:#244030}
 .insights-page .series-pill-vol03 .series-now-badge{background:#3F5E4B}
 .insights-page .series-pill-vol04{background:#E2F3FB;border:1.5px solid #4E869E;color:#2B4552}
 .insights-page .series-pill-vol04 .series-now-badge{background:#3F738A}
 .insights-page .series-pill-vol05{background:#EEE8FA;border:1.5px solid #7E66A3;color:#413354}
 .insights-page .series-pill-vol05 .series-now-badge{background:#6B548F}
-@media(max-width:600px){.insights-page .series-nav{padding:18px 16px}.insights-page .series-nav-head{flex-wrap:wrap}.insights-page .series-pill{padding:10px 14px}}
+@media(max-width:600px){.insights-page .series-nav{padding:18px 16px}.insights-page .series-nav-head{flex-wrap:wrap}.insights-page .series-nav-pills{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.insights-page .series-nav-pills>:nth-child(1){grid-column:1/-1}.insights-page .series-nav-pills>:nth-child(n+2){grid-column:span 1}.insights-page .series-pill{padding:10px 12px}}
 
 /* Article hero cards reuse CHAPTER 03 pastel fills and existing story-card borders. */
 .insights-page .insight-panel.peach{background:#FFE4DB;border-color:#EBC1A8}
@@ -49,7 +51,9 @@
 
 /* Life-situation story pages only. Hub TOC and CHAPTER styles stay unchanged. */
 .life-story-page .insight-panel{margin-bottom:6px}
-.life-story-page .insight-panel h1{font-size:clamp(26px,4.4vw,40px)}
+.life-story-page .insight-panel h1{font-size:clamp(26px,4.4vw,40px);overflow-wrap:break-word;text-wrap:balance}
+.life-story-page .nowrap,.insights-page .nowrap{white-space:nowrap}
+.insights-page [id^="ref"],.insights-page #references,.life-story-page .endnote{scroll-margin-top:88px}
 .life-story-page .intro{margin-top:28px}
 .life-story-page .moment{margin:14px 0}
 .life-story-page .moment h3{margin:0 0 8px}
