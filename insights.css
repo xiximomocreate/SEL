@@ -8,3 +8,16 @@
 /* V3.4 Editorial Illustration — Chapter 03, content-first */
 .insights-page #ch3 .editorial-illustration{display:flex;align-items:center;justify-content:center;min-width:0;margin:0 0 14px;}
 .insights-page #ch3 .editorial-illustration svg{display:block;width:min(180px,100%);height:auto;aspect-ratio:3/2;flex:none;}
+
+/* V3.4 life-situation articles: card links, lists, series nav. No L2 menu. */
+.insights-page a.card{display:block;color:inherit;text-decoration:none}
+.insights-page a.card h3{color:#49372F}
+.insights-page a.card p{margin-bottom:0}
+.insights-page a.card .card-more{display:inline-block;margin-top:12px;font-weight:700;color:#526F4D}
+.insights-page a.card:hover{border-color:#C7DBC1}
+.insights-page a.card:focus-visible{outline:3px solid #D96B4C;outline-offset:4px}
+.insights-page ul,.insights-page ol{margin:12px 0 18px;padding-left:1.35em}
+.insights-page li{margin:6px 0}
+.insights-page .series-nav{margin-top:28px;padding:22px;border:1px solid #E6D8C7;border-radius:20px;background:#FFFEFB}
+.insights-page .series-nav strong{display:block;margin-bottom:8px}
+.insights-page .series-nav a,.insights-page .series-nav .meta{display:inline-block;margin:4px 16px 4px 0}
