@@ -28,3 +28,15 @@
 .insights-page .insight-panel.sky{background:#E2F3FB;border-color:#BFDCE5}
 .insights-page .insight-panel.lav{background:#EEE8FA;border-color:#E0D1EC}
 .insights-page .insight-panel.peach p,.insights-page .insight-panel.peach .meta{color:#49372F}
+
+/* Life-situation story pages only. Hub TOC and CHAPTER styles stay unchanged. */
+.life-story-page .insight-panel{margin-bottom:6px}
+.life-story-page .insight-panel h1{font-size:clamp(26px,4.4vw,40px)}
+.life-story-page .intro{margin-top:28px}
+.life-story-page .moment{margin:14px 0}
+.life-story-page .moment h3{margin:0 0 8px}
+.life-story-page .endnote{margin-top:8px;padding:22px;border:1px solid #E6D8C7;border-radius:20px;background:#FFFEFB}
+.life-story-page .endnote h2{font-size:clamp(18px,2.4vw,22px);margin:0 0 12px}
+.life-story-page .endnote h3{font-size:16px;margin:18px 0 8px}
+.life-story-page .endnote p,.life-story-page .endnote .meta{font-size:15px;color:#78675D}
+.life-story-page .endnote .card{background:#FFFAF1;margin-top:8px}
