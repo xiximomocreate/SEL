@@ -18,9 +18,27 @@
 .insights-page a.card:focus-visible{outline:3px solid #D96B4C;outline-offset:4px}
 .insights-page ul,.insights-page ol{margin:12px 0 18px;padding-left:1.35em}
 .insights-page li{margin:6px 0}
-.insights-page .series-nav{margin-top:28px;padding:22px;border:1px solid #E6D8C7;border-radius:20px;background:#FFFEFB}
-.insights-page .series-nav strong{display:block;margin-bottom:8px}
-.insights-page .series-nav a,.insights-page .series-nav .meta{display:inline-block;margin:4px 16px 4px 0}
+.insights-page .series-nav{margin-top:28px;padding:22px 24px;border:1px solid #EAE2D6;border-radius:20px;background:#FFFDF9}
+.insights-page .series-nav-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.insights-page .series-nav-kicker{font-size:13px;color:#6B5C54;font-weight:700}
+.insights-page .series-nav a.series-nav-back{color:#3F5E4B;font-weight:600;font-size:13px;text-decoration:none}
+.insights-page .series-nav a.series-nav-back:hover{color:#2F4738}
+.insights-page .series-nav-pills{display:flex;flex-wrap:wrap;gap:10px}
+.insights-page .series-pill{display:inline-flex;align-items:center;gap:6px;max-width:100%;background:#F6F2EA;border:1px solid #E5DDD0;color:#4A3E37;border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:600;text-decoration:none;line-height:1.4}
+.insights-page a.series-pill{color:#4A3E37;text-decoration:none}
+.insights-page a.series-pill:hover{background:#EFE8DC;border-color:#D7CCBA;color:#4A3E37}
+.insights-page .series-vol{font-size:11.5px;font-weight:700;opacity:.72}
+.insights-page .series-now-badge{font-size:11px;padding:1px 7px;border-radius:999px;color:#FFF;font-weight:700;line-height:1.4}
+.insights-page .series-pill-current{border-width:1.5px}
+.insights-page .series-pill-vol02{background:#FFE4DB;border:1.5px solid #C98B70;color:#49372F}
+.insights-page .series-pill-vol02 .series-now-badge{background:#B36E52}
+.insights-page .series-pill-vol03{background:#E1F3E7;border:1.5px solid #3F5E4B;color:#244030}
+.insights-page .series-pill-vol03 .series-now-badge{background:#3F5E4B}
+.insights-page .series-pill-vol04{background:#E2F3FB;border:1.5px solid #4E869E;color:#2B4552}
+.insights-page .series-pill-vol04 .series-now-badge{background:#3F738A}
+.insights-page .series-pill-vol05{background:#EEE8FA;border:1.5px solid #7E66A3;color:#413354}
+.insights-page .series-pill-vol05 .series-now-badge{background:#6B548F}
+@media(max-width:600px){.insights-page .series-nav{padding:18px 16px}.insights-page .series-nav-head{flex-wrap:wrap}.insights-page .series-pill{padding:10px 14px}}
 
 /* Article hero cards reuse CHAPTER 03 pastel fills and existing story-card borders. */
 .insights-page .insight-panel.peach{background:#FFE4DB;border-color:#EBC1A8}
