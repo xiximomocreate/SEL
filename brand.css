@@ -46,6 +46,8 @@
   --eyebrow-size:13px;
   --eyebrow-track:.08em;
   --eyebrow-pad:5px 15px;
+  --block-gap:32px;
+  --block-gap-sm:24px;
 }
 
 /* Shared pieces used by the homepage cascade and inner pages. */

@@ -60,6 +60,7 @@
 .insights-page .note,
 .insights-page table{max-width:none}
 
+
 @media(max-width:600px){
   .insights-page main{padding:18px 16px 40px}
   .insights-page .section:nth-of-type(even){margin-inline:-16px;padding-inline:16px}
@@ -200,3 +201,11 @@
 .video-guide-page .video-series-pill-current .series-now-badge{background:var(--theme-now);color:#FFF}
 @media(max-width:600px){.video-guide-page .video-preview-card{padding:12px}.video-guide-page .video-facade-play{width:56px;height:56px}.video-guide-page .video-series-pills{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.video-guide-page .video-series-pill-current{grid-column:span 2}.video-guide-page .video-series-steps{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.video-guide-page .video-facade-play{transition:none}}
+
+/* Flow spacing between article blocks and the text beside them. Homepage rules stay untouched. */
+.insights-page{--block-gap:32px}
+.insights-page :is(.insight-panel,.grid,.stats,.note,.quote,.toc,.card,.video-preview-card,.video-info,.series-nav,.related-stories-grid,.endnote,.insight-course-cta,figure,table,.bar) + :is(p,h2,h3,ul,ol){margin-top:var(--block-gap)}
+.insights-page :is(p,h2,h3,ul,ol) + :is(.insight-panel,.grid,.stats,.note,.quote,.toc,.card,.video-preview-card,.video-info,.series-nav,.related-stories-grid,.endnote,.insight-course-cta,figure,table,.bar){margin-top:var(--block-gap)}
+.insights-page .video-preview-card + .video-info{margin-top:var(--block-gap)}
+.insights-page .endnote h3 + .card{margin-top:var(--block-gap)}
+@media(max-width:600px){.insights-page{--block-gap:var(--block-gap-sm,24px)}}
