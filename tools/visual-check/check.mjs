@@ -1,7 +1,10 @@
 import { chromium } from 'playwright';
+import { PNG } from 'pngjs';
+import pixelmatch from 'pixelmatch';
 import http from 'http';
 import fs from 'fs';
 import path from 'path';
+import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -41,12 +44,12 @@ const mime = {
   '.xml': 'application/xml',
 };
 
-function startServer() {
+function startServer(serveRoot = root) {
   const server = http.createServer((req, res) => {
     const url = decodeURIComponent((req.url || '/').split('?')[0]);
     const rel = url === '/' ? '/index.html' : url;
-    const file = path.normalize(path.join(root, rel));
-    if (!file.startsWith(root)) {
+    const file = path.normalize(path.join(serveRoot, rel));
+    if (!file.startsWith(serveRoot)) {
       res.writeHead(403);
       res.end('forbidden');
       return;
@@ -64,6 +67,84 @@ function startServer() {
   return new Promise((resolve) => {
     server.listen(0, '127.0.0.1', () => resolve(server));
   });
+}
+
+async function shotIndex(browser, port, vp) {
+  const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1 });
+  await page.addInitScript(() => {
+    let seed = 20261230;
+    Math.random = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+  });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`http://127.0.0.1:${port}/index.html`, { waitUntil: 'load', timeout: 30000 });
+  // Homepage CSS uses smooth scrolling and scroll anchoring. Disable both for the capture only.
+  await page.addStyleTag({ content: 'html,body,*{scroll-behavior:auto!important;overflow-anchor:none!important}' });
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    document.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
+    for (const img of document.images) {
+      if (!img.getAttribute('src')) continue;
+      if (!img.complete) {
+        await new Promise((resolve) => {
+          img.addEventListener('load', resolve, { once: true });
+          img.addEventListener('error', resolve, { once: true });
+          setTimeout(resolve, 4000);
+        });
+      }
+      try { await img.decode(); } catch {}
+    }
+    const track = document.getElementById('momentTrack');
+    if (track) track.scrollLeft = 0;
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+  });
+  await page.waitForFunction(() => window.scrollY === 0);
+  await page.evaluate(() => {
+    const track = document.getElementById('momentTrack');
+    if (track) track.scrollLeft = 0;
+    window.scrollTo(0, 0);
+  });
+  const pending = await page.evaluate(() => [...document.images]
+    .filter((img) => img.getAttribute('src') && !img.complete)
+    .map((img) => img.getAttribute('src')));
+  if (pending.length) throw new Error(`index images still loading: ${pending.slice(0, 4).join(', ')}`);
+  const buffer = await page.screenshot({ fullPage: true });
+  await page.close();
+  return PNG.sync.read(buffer);
+}
+
+async function compareIndexWithMain(browser) {
+  const baselineRoot = fs.mkdtempSync(path.join('/tmp', 'sel-main-'));
+  try {
+    execFileSync('git', ['fetch', 'origin', 'main'], { cwd: root, stdio: 'ignore' });
+  } catch {
+    // Local runs may already have origin/main.
+  }
+  execFileSync('bash', ['-lc', `git archive origin/main | tar -x -C "${baselineRoot}"`], { cwd: root });
+  const mainServer = await startServer(baselineRoot);
+  const headServer = await startServer(root);
+  try {
+    for (const vp of viewports) {
+      const before = await shotIndex(browser, mainServer.address().port, vp);
+      const after = await shotIndex(browser, headServer.address().port, vp);
+      if (before.width !== after.width || before.height !== after.height) {
+        fail(`index ${vp.name}: size ${before.width}x${before.height} vs ${after.width}x${after.height}`);
+        continue;
+      }
+      const diff = new PNG({ width: before.width, height: before.height });
+      const mismatched = pixelmatch(before.data, after.data, diff.data, before.width, before.height, { threshold: 0.1 });
+      const pct = (mismatched / (before.width * before.height)) * 100;
+      console.log(`index ${vp.name}: ${mismatched} px (${pct.toFixed(4)}%)`);
+      if (pct > 0.01) fail(`index ${vp.name}: pixel diff ${mismatched} (${pct.toFixed(4)}%)`);
+    }
+  } finally {
+    mainServer.close();
+    headServer.close();
+    fs.rmSync(baselineRoot, { recursive: true, force: true });
+  }
 }
 
 function fail(message) {
@@ -147,6 +228,15 @@ try {
 } finally {
   await browser.close();
   server.close();
+}
+
+if (!process.exitCode) {
+  const browser2 = await chromium.launch({ args: ['--no-sandbox'] });
+  try {
+    await compareIndexWithMain(browser2);
+  } finally {
+    await browser2.close();
+  }
 }
 
 if (process.exitCode) {
