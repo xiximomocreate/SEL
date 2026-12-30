@@ -80,11 +80,13 @@ async function shotIndex(browser, port, vp) {
   });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(`http://127.0.0.1:${port}/index.html`, { waitUntil: 'load', timeout: 30000 });
+  // Homepage CSS uses smooth scrolling and scroll anchoring. Disable both for the capture only.
+  await page.addStyleTag({ content: 'html,body,*{scroll-behavior:auto!important;overflow-anchor:none!important}' });
   await page.evaluate(async () => {
     await document.fonts.ready;
     document.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
     for (const img of document.images) {
-      img.scrollIntoView({ block: 'center' });
+      if (!img.getAttribute('src')) continue;
       if (!img.complete) {
         await new Promise((resolve) => {
           img.addEventListener('load', resolve, { once: true });
@@ -94,9 +96,21 @@ async function shotIndex(browser, port, vp) {
       }
       try { await img.decode(); } catch {}
     }
+    const track = document.getElementById('momentTrack');
+    if (track) track.scrollLeft = 0;
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+  });
+  await page.waitForFunction(() => window.scrollY === 0);
+  await page.evaluate(() => {
+    const track = document.getElementById('momentTrack');
+    if (track) track.scrollLeft = 0;
     window.scrollTo(0, 0);
   });
-  await page.waitForTimeout(800);
+  const pending = await page.evaluate(() => [...document.images]
+    .filter((img) => img.getAttribute('src') && !img.complete)
+    .map((img) => img.getAttribute('src')));
+  if (pending.length) throw new Error(`index images still loading: ${pending.slice(0, 4).join(', ')}`);
   const buffer = await page.screenshot({ fullPage: true });
   await page.close();
   return PNG.sync.read(buffer);
