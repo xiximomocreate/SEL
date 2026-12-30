@@ -214,6 +214,30 @@ try {
           if (body.fontSize !== expectedSize) issues.push(`body size ${body.fontSize}`);
           const lh = parseFloat(body.lineHeight) / parseFloat(body.fontSize);
           if (Math.abs(lh - 1.85) > 0.02) issues.push(`body line-height ${body.lineHeight}`);
+          if (window.innerWidth >= 1024) {
+            const blocks = [...document.querySelectorAll('main .intro, main .section > h2, main .section > h3, main .section > p, main .section > ul, main .section > ol, main .quote, main .note')];
+            for (const el of blocks) {
+              if (el.closest('.card, .insight-panel, .grid, .endnote .card')) continue;
+              const parent = el.parentElement;
+              const pr = parent.getBoundingClientRect();
+              const pcs = getComputedStyle(parent);
+              const leftEdge = pr.left + parseFloat(pcs.paddingLeft);
+              const rightEdge = pr.right - parseFloat(pcs.paddingRight);
+              const r = el.getBoundingClientRect();
+              const left = r.left - leftEdge;
+              const right = rightEdge - r.right;
+              if (Math.abs(left - right) > 1.5) {
+                issues.push(`${el.tagName.toLowerCase()} inset ${left.toFixed(1)} / ${right.toFixed(1)}`);
+              }
+              const align = parent.querySelector(':scope > .grid, :scope > .card, :scope > .quote, :scope > .note');
+              if (align && align !== el) {
+                const ar = align.getBoundingClientRect();
+                if (Math.abs(ar.right - r.right) > 1.5) {
+                  issues.push(`${el.tagName.toLowerCase()} right ${r.right.toFixed(1)} != ${ar.right.toFixed(1)}`);
+                }
+              }
+            }
+          }
           probe.remove();
           return { issues, tokens: { card: token('--card'), border: token('--card-border') } };
         });
@@ -224,6 +248,36 @@ try {
       checks += 1;
       await page.close();
     }
+  }
+
+  for (const file of pages.filter((name) => name !== 'index.html')) {
+    const page = await browser.newPage({ viewport: { width: 1024, height: 800 } });
+    const response = await page.goto(`http://127.0.0.1:${port}/${file}`, { waitUntil: 'load', timeout: 30000 });
+    if (!response || response.status() !== 200) fail(`${file} 1024: status ${response && response.status()}`);
+    const issues = await page.evaluate(() => {
+      const issues = [];
+      const blocks = [...document.querySelectorAll('main .intro, main .section > h2, main .section > h3, main .section > p, main .section > ul, main .section > ol, main .quote, main .note')];
+      for (const el of blocks) {
+        if (el.closest('.card, .insight-panel, .grid')) continue;
+        const parent = el.parentElement;
+        const pr = parent.getBoundingClientRect();
+        const pcs = getComputedStyle(parent);
+        const leftEdge = pr.left + parseFloat(pcs.paddingLeft);
+        const rightEdge = pr.right - parseFloat(pcs.paddingRight);
+        const r = el.getBoundingClientRect();
+        const left = r.left - leftEdge;
+        const right = rightEdge - r.right;
+        if (Math.abs(left - right) > 1.5) issues.push(`${el.tagName.toLowerCase()} inset ${left.toFixed(1)} / ${right.toFixed(1)}`);
+        const align = parent.querySelector(':scope > .grid, :scope > .card, :scope > .quote, :scope > .note');
+        if (align && align !== el && Math.abs(align.getBoundingClientRect().right - r.right) > 1.5) {
+          issues.push(`${el.tagName.toLowerCase()} right edge mismatch`);
+        }
+      }
+      return issues;
+    });
+    for (const issue of issues) fail(`${file} 1024: ${issue}`);
+    checks += 1;
+    await page.close();
   }
 } finally {
   await browser.close();
