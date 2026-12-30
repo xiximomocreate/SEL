@@ -45,12 +45,12 @@
 .insights-page .quote{background:#F0E5D4;border-radius:22px;padding:28px;text-align:center;font-size:clamp(18px,3vw,23px);font-weight:700}
 .insights-page a:focus-visible,.insights-page summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
 
-/* Long-form measure: about 38–42 CJK characters. Cards, grids, and tables stay wider. */
+/* Body copy fills the section column so left and right insets stay equal. */
 .insights-page main > article > p,
 .insights-page .intro,
 .insights-page .section > p,
 .insights-page .section > ul,
-.insights-page .section > ol{max-width:var(--measure)}
+.insights-page .section > ol,
 .insights-page .grid,
 .insights-page .card,
 .insights-page .stats,
