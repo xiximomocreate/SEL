@@ -284,6 +284,8 @@ try {
     const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
     await page.goto(`http://127.0.0.1:${port}/sel-insights.html`, { waitUntil: 'load', timeout: 30000 });
     await page.evaluate(() => document.fonts.ready);
+    await page.locator('#ch8 .casel-figure-marked').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => [...document.querySelectorAll('#ch8 .casel-sticker img')].every((img) => img.complete && img.naturalWidth > 0));
     const issues = await page.evaluate(() => {
       const issues = [];
       const wheels = [...document.querySelectorAll('svg.casel-wheel')];
@@ -397,6 +399,30 @@ try {
             if (rendered < 11) issues.push(`${el.textContent.trim()} renders at ${rendered.toFixed(1)}px`);
           }
         }
+      }
+      const marked = document.querySelector('#ch8 .casel-figure-marked');
+      const plain = document.querySelector('#ch1 .casel-figure');
+      if (!marked) issues.push('chapter 8 marked figure is missing');
+      if (plain && plain.querySelector('.casel-sticker')) issues.push('chapter 1 should not include stickers');
+      if (marked) {
+        const stickers = [...marked.querySelectorAll('.casel-sticker img')];
+        if (stickers.length !== 2) issues.push(`sticker count ${stickers.length}`);
+        const figBox = marked.getBoundingClientRect();
+        if (window.innerWidth >= 1280 && figBox.height > 520) issues.push(`marked figure height ${figBox.height.toFixed(1)}`);
+        const texts = [...marked.querySelectorAll('text, .casel-num, h3, p')];
+        for (const img of stickers) {
+          const box = img.getBoundingClientRect();
+          if (box.width < 8 || box.height < 8) issues.push(`${img.alt} did not render`);
+          for (const el of texts) {
+            const t = el.getBoundingClientRect();
+            if (box.left < t.right - 0.5 && box.right > t.left + 0.5 && box.top < t.bottom - 0.5 && box.bottom > t.top + 0.5) {
+              issues.push(`${img.alt} overlaps ${(el.textContent || '').trim().slice(0, 16)}`);
+            }
+          }
+        }
+      }
+      if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) {
+        issues.push('horizontal overflow');
       }
       return issues;
     });
