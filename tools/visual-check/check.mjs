@@ -303,10 +303,19 @@ try {
         const cx = Number(svg.dataset.cx);
         const cy = Number(svg.dataset.cy);
         for (const item of boxes) {
-          if (item.el.classList.contains('casel-legend-label')) continue;
+          if (item.el.classList.contains('casel-legend-label') || item.el.classList.contains('casel-center-label')) continue;
           if (item.box.y + item.box.height > cy - 2) {
             issues.push(`${item.text} crosses the horizon`);
           }
+        }
+        const sun = svg.querySelector('.casel-sun').getBBox();
+        const smile = svg.querySelector('.casel-smile').getBBox();
+        const center = svg.querySelector('.casel-center-label').getBBox();
+        const overlaps = (a, b) => a.x < b.x + b.width - 0.5 && a.x + a.width > b.x + 0.5 && a.y < b.y + b.height - 0.5 && a.y + a.height > b.y + 0.5;
+        if (overlaps(center, smile)) issues.push('社會情緒學習 overlaps the smile');
+        if (overlaps(center, sun)) issues.push('社會情緒學習 overlaps the sun');
+        for (const eye of svg.querySelectorAll('.casel-face')) {
+          if (overlaps(center, eye.getBBox())) issues.push('社會情緒學習 overlaps an eye');
         }
         const petals = [...svg.querySelectorAll('.casel-petal')];
         for (const item of boxes) {
