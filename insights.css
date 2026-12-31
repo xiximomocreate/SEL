@@ -235,6 +235,7 @@
 .insights-page .casel-rings li{margin:0;padding:12px 14px;border:1px solid var(--card-border);border-radius:var(--radius-card);background:var(--card);box-shadow:var(--shadow-card)}
 .insights-page .casel-rings strong{display:block;font-size:15px;font-weight:700;letter-spacing:var(--ls-h3);color:var(--ink)}
 .insights-page .casel-rings span{display:block;margin-top:4px;color:var(--ink-soft);font-size:13px;line-height:1.5}
+.insights-page .casel-figure-marked + .casel-notes{margin-top:calc(var(--block-gap) - 14.5px)}
 .insights-page .casel-notes{grid-template-columns:repeat(3,minmax(0,1fr))}
 .insights-page .casel-notes .card{background:var(--card);border-color:var(--card-border);border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
 .insights-page .casel-notes h3{letter-spacing:var(--ls-h3);font-weight:900}
@@ -259,6 +260,7 @@
   .insights-page .casel-wheel{width:100%}
   .insights-page .casel-caption,.insights-page .casel-rings{margin-inline:16px}
   .insights-page .casel-rings{grid-template-columns:1fr 1fr}
+  .insights-page .casel-figure-marked + .casel-notes{margin-top:calc(var(--block-gap) - 9px)}
   .insights-page .casel-notes{grid-template-columns:1fr}
   .insights-page .casel-num{width:24px;height:24px}
   .insights-page .casel-wheel .casel-badge-dot{r:25px}
