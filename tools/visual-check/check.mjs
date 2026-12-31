@@ -280,10 +280,19 @@ try {
     await page.close();
   }
 
-  for (const vp of [{ name: '1280', width: 1280, height: 800 }, { name: '390', width: 390, height: 844 }]) {
+  for (const vp of [{ name: '1440', width: 1440, height: 900 }, { name: '1280', width: 1280, height: 800 }, { name: '1024', width: 1024, height: 800 }, { name: '390', width: 390, height: 844 }]) {
     const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
     await page.goto(`http://127.0.0.1:${port}/sel-insights.html`, { waitUntil: 'load', timeout: 30000 });
     await page.evaluate(() => document.fonts.ready);
+    await page.locator('#ch8 .casel-figure-marked').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => {
+      const imgs = [...document.querySelectorAll('#ch8 .casel-sticker img')];
+      if (imgs.length !== 2) return false;
+      if (window.innerWidth <= 600) {
+        return imgs.every((img) => getComputedStyle(img.closest('.casel-sticker')).display === 'none');
+      }
+      return imgs.every((img) => img.complete && img.naturalWidth > 8);
+    });
     const issues = await page.evaluate(() => {
       const issues = [];
       const wheels = [...document.querySelectorAll('svg.casel-wheel')];
@@ -398,9 +407,75 @@ try {
           }
         }
       }
+      const marked = document.querySelector('#ch8 .casel-figure-marked');
+      const plain = document.querySelector('#ch1 .casel-figure');
+      if (!marked) issues.push('chapter 8 marked figure is missing');
+      if (plain && plain.querySelector('.casel-sticker')) issues.push('chapter 1 should not include stickers');
+      if (marked) {
+        const stickers = [...marked.querySelectorAll('.casel-sticker img')];
+        if (stickers.length !== 2) issues.push(`sticker count ${stickers.length}`);
+        const figBox = marked.getBoundingClientRect();
+        if (window.innerWidth >= 1280 && figBox.height > 520) issues.push(`marked figure height ${figBox.height.toFixed(1)}`);
+        if (window.innerWidth <= 600) {
+          const wheel = marked.querySelector('.casel-wheel').getBoundingClientRect();
+          if (figBox.height > wheel.height + 2) issues.push(`narrow figure extra space ${(figBox.height - wheel.height).toFixed(1)}`);
+          for (const pic of marked.querySelectorAll('.casel-sticker')) {
+            const box = pic.getBoundingClientRect();
+            if (getComputedStyle(pic).display !== 'none' || box.width > 0 || box.height > 0) {
+              issues.push('sticker should be hidden on narrow screens');
+            }
+          }
+        } else {
+          for (const img of stickers) {
+            const box = img.getBoundingClientRect();
+            if (box.width < 8 || box.height < 8) issues.push(`${img.alt} did not render`);
+          }
+        }
+      }
+      if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) {
+        issues.push('horizontal overflow');
+      }
       return issues;
     });
     for (const issue of issues) fail(`sel-insights.html ${vp.name}: ${issue}`);
+    if (vp.width > 600) {
+      const fig = page.locator('#ch8 .casel-figure-marked');
+      const rects = await page.evaluate(() => {
+        const figBox = document.querySelector('#ch8 .casel-figure-marked').getBoundingClientRect();
+        return [...document.querySelectorAll('#ch8 .casel-figure-marked text, #ch8 .casel-figure-marked .casel-badge, #ch8 .casel-figure-marked .casel-petal, #ch8 .casel-figure-marked .casel-sun')].map((el) => {
+          const box = el.getBoundingClientRect();
+          return {
+            name: (el.textContent || el.getAttribute('class') || '').trim().slice(0, 16),
+            left: box.left - figBox.left,
+            top: box.top - figBox.top,
+            right: box.right - figBox.left,
+            bottom: box.bottom - figBox.top,
+          };
+        });
+      });
+      const shown = PNG.sync.read(await fig.screenshot());
+      await page.evaluate(() => {
+        document.querySelectorAll('#ch8 .casel-sticker').forEach((el) => { el.style.visibility = 'hidden'; });
+      });
+      const hidden = PNG.sync.read(await fig.screenshot());
+      for (const rect of rects) {
+        let covered = 0;
+        const x0 = Math.max(0, Math.floor(rect.left));
+        const y0 = Math.max(0, Math.floor(rect.top));
+        const x1 = Math.min(shown.width - 1, Math.ceil(rect.right));
+        const y1 = Math.min(shown.height - 1, Math.ceil(rect.bottom));
+        for (let y = y0; y <= y1; y++) {
+          for (let x = x0; x <= x1; x++) {
+            const i = (shown.width * y + x) << 2;
+            const dr = Math.abs(shown.data[i] - hidden.data[i]);
+            const dg = Math.abs(shown.data[i + 1] - hidden.data[i + 1]);
+            const db = Math.abs(shown.data[i + 2] - hidden.data[i + 2]);
+            if (dr > 28 || dg > 28 || db > 28) covered += 1;
+          }
+        }
+        if (covered > 4) fail(`sel-insights.html ${vp.name}: sticker covers ${rect.name}`);
+      }
+    }
     checks += 1;
     await page.close();
   }
