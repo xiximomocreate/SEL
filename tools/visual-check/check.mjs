@@ -300,8 +300,8 @@ try {
             }
           }
         }
-        const cx = 470;
-        const cy = 470;
+        const cx = Number(svg.dataset.cx);
+        const cy = Number(svg.dataset.cy);
         for (const item of boxes) {
           if (!item.el.classList.contains('casel-wedge-label')) continue;
           const a0 = Number(item.el.dataset.a0);
@@ -319,6 +319,7 @@ try {
             const dy = y - cy;
             const radius = Math.hypot(dx, dy);
             let angle = Math.atan2(dy, dx) * 180 / Math.PI;
+            if (angle < 0) angle += 360;
             while (angle < a0) angle += 360;
             if (radius < r0 + 1 || radius > r1 - 1 || angle < a0 + 0.5 || angle > a1 - 0.5) {
               issues.push(`${item.text} leaves its wedge`);
