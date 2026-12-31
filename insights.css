@@ -238,8 +238,8 @@
 .insights-page .casel-stage{position:relative;max-width:100%}
 .insights-page .casel-sticker{position:absolute;z-index:1;pointer-events:none;line-height:0}
 .insights-page .casel-sticker img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 18px rgba(112,77,49,.06))}
-.insights-page .casel-sticker-meerkats{left:2px;bottom:86px;width:176px;transform:rotate(-4deg)}
-.insights-page .casel-sticker-jessie{right:28px;bottom:78px;width:136px;transform:rotate(4deg)}
+.insights-page .casel-sticker-meerkats{left:22px;bottom:70px;width:232px;transform:rotate(-5deg)}
+.insights-page .casel-sticker-jessie{right:12px;bottom:72px;width:144px;transform:rotate(4deg)}
 .insights-page .casel-figure-marked + .casel-notes{margin-top:calc(var(--block-gap) - 14.5px)}
 .insights-page .casel-notes{grid-template-columns:repeat(3,minmax(0,1fr))}
 .insights-page .casel-notes .card{background:var(--card);border-color:var(--card-border);border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
@@ -266,8 +266,8 @@
   .insights-page .casel-stage{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 12px;padding-bottom:4px}
   .insights-page .casel-stage .casel-wheel{flex:1 0 100%;order:1}
   .insights-page .casel-sticker{position:static;order:2;width:38%;margin-inline:16px}
-  .insights-page .casel-sticker-meerkats{transform:rotate(-3deg)}
-  .insights-page .casel-sticker-jessie{transform:rotate(3deg);width:30%}
+  .insights-page .casel-sticker-meerkats{transform:rotate(-3deg);width:48%}
+  .insights-page .casel-sticker-jessie{transform:rotate(3deg);width:31%}
   .insights-page .casel-caption,.insights-page .casel-rings{margin-inline:16px}
   .insights-page .casel-rings{grid-template-columns:1fr 1fr}
   .insights-page .casel-figure-marked + .casel-notes{margin-top:calc(var(--block-gap) - 9px)}
