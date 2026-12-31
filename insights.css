@@ -212,7 +212,24 @@
 
 /* CASEL wheel redraw. Homepage rules stay untouched. */
 .insights-page .casel-figure{margin:0;max-width:none;overflow:visible}
-.insights-page .casel-wheel{display:block;width:min(100%,680px);height:auto;margin-inline:auto;overflow:visible;font-family:var(--font)}
+.insights-page .casel-wheel{display:block;width:min(100%,640px);height:auto;margin-inline:auto;overflow:visible;font-family:var(--font)}
+.insights-page .casel-wheel .casel-arc{fill:none;stroke-width:26;stroke-linecap:round}
+.insights-page .casel-wheel .casel-arc-lav{stroke:var(--lav)}
+.insights-page .casel-wheel .casel-arc-coral{stroke:var(--coral)}
+.insights-page .casel-wheel .casel-arc-sage{stroke:var(--sage)}
+.insights-page .casel-wheel .casel-arc-sun{stroke:var(--sun)}
+.insights-page .casel-wheel .casel-dot-sky{fill:var(--sky-border)}
+.insights-page .casel-wheel .casel-dot-lav{fill:var(--lav-border)}
+.insights-page .casel-wheel .casel-dot-sun{fill:var(--sun)}
+.insights-page .casel-wheel .casel-dot-sage{fill:var(--sage)}
+.insights-page .casel-wheel .casel-dot-peach{fill:var(--peach-border)}
+.insights-page .casel-wheel .casel-sun{fill:var(--sun)}
+.insights-page .casel-wheel .casel-face{fill:var(--ink)}
+.insights-page .casel-wheel .casel-smile{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round}
+.insights-page .casel-wheel .casel-capsule{fill:var(--card);stroke:var(--card-border);stroke-width:1}
+.insights-page .casel-wheel .casel-ground{fill:var(--sage-card)}
+.insights-page .casel-wheel .casel-badge-dot{fill:var(--coral)}
+.insights-page .casel-wheel .casel-badge-label{fill:var(--paper);font-weight:700}
 .insights-page .casel-caption{margin:12px 0 0;text-align:center;font-size:14px;line-height:1.6;color:var(--ink-soft)}
 .insights-page .casel-rings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 0;padding:0;list-style:none}
 .insights-page .casel-rings li{margin:0;padding:12px 14px;border:1px solid var(--card-border);border-radius:var(--radius-card);background:var(--card);box-shadow:var(--shadow-card)}
@@ -221,7 +238,7 @@
 .insights-page .casel-notes{grid-template-columns:repeat(3,minmax(0,1fr))}
 .insights-page .casel-notes .card{background:var(--card);border-color:var(--card-border);border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
 .insights-page .casel-notes h3{letter-spacing:var(--ls-h3);font-weight:900}
-.insights-page .casel-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-bottom:10px;border-radius:var(--radius-pill);background:var(--peach);color:var(--ink);font-size:14px;font-weight:700}
+.insights-page .casel-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-bottom:10px;border-radius:var(--radius-pill);background:var(--coral);color:var(--paper);font-size:14px;font-weight:700;line-height:1}
 .insights-page .casel-wheel .casel-fill-peach{fill:var(--peach)}
 .insights-page .casel-wheel .casel-fill-sun{fill:var(--sun-l)}
 .insights-page .casel-wheel .casel-fill-lav{fill:var(--lav-l)}
@@ -234,8 +251,7 @@
 .insights-page .casel-wheel .casel-stroke-paper{stroke:var(--paper);stroke-width:3}
 .insights-page .casel-wheel .casel-ink{fill:var(--ink)}
 .insights-page .casel-wheel .casel-ink-soft{fill:var(--ink-soft)}
-.insights-page .casel-wheel .casel-badge-dot{fill:var(--peach);stroke:var(--peach-border);stroke-width:1.5}
-.insights-page .casel-wheel .casel-badge-label{fill:var(--ink)}
+.insights-page .casel-wheel .casel-badge .casel-badge-label{fill:var(--paper)}
 .insights-page .casel-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0 0}
 .insights-page .casel-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 @media(max-width:600px){
@@ -244,4 +260,6 @@
   .insights-page .casel-caption,.insights-page .casel-rings{margin-inline:16px}
   .insights-page .casel-rings{grid-template-columns:1fr 1fr}
   .insights-page .casel-notes{grid-template-columns:1fr}
+  .insights-page .casel-num{width:24px;height:24px}
+  .insights-page .casel-wheel .casel-badge-dot{r:25px}
 }

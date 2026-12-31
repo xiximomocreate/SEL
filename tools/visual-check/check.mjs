@@ -300,14 +300,36 @@ try {
             }
           }
         }
-        const cx = 470;
-        const cy = 470;
+        const cx = Number(svg.dataset.cx);
+        const cy = Number(svg.dataset.cy);
+        for (const item of boxes) {
+          if (item.el.classList.contains('casel-legend-label') || item.el.classList.contains('casel-center-label')) continue;
+          if (item.box.y + item.box.height > cy - 2) {
+            issues.push(`${item.text} crosses the horizon`);
+          }
+        }
+        const sun = svg.querySelector('.casel-sun').getBBox();
+        const smile = svg.querySelector('.casel-smile').getBBox();
+        const center = svg.querySelector('.casel-center-label').getBBox();
+        const overlaps = (a, b) => a.x < b.x + b.width - 0.5 && a.x + a.width > b.x + 0.5 && a.y < b.y + b.height - 0.5 && a.y + a.height > b.y + 0.5;
+        if (overlaps(center, smile)) issues.push('社會情緒學習 overlaps the smile');
+        if (overlaps(center, sun)) issues.push('社會情緒學習 overlaps the sun');
+        for (const eye of svg.querySelectorAll('.casel-face')) {
+          if (overlaps(center, eye.getBBox())) issues.push('社會情緒學習 overlaps an eye');
+        }
+        const petals = [...svg.querySelectorAll('.casel-petal')];
         for (const item of boxes) {
           if (!item.el.classList.contains('casel-wedge-label')) continue;
-          const a0 = Number(item.el.dataset.a0);
-          const a1 = Number(item.el.dataset.a1);
-          const r0 = Number(item.el.dataset.r0);
-          const r1 = Number(item.el.dataset.r1);
+          const petal = petals.find((el) => Math.abs(Number(el.dataset.cx) - Number(item.el.getAttribute('x'))) < 1.5);
+          if (!petal) {
+            issues.push(`${item.text} has no petal`);
+            continue;
+          }
+          const pcx = Number(petal.dataset.cx);
+          const pcy = Number(petal.dataset.cy);
+          const rx = Number(petal.dataset.rx) - 4;
+          const ry = Number(petal.dataset.ry) - 4;
+          const rot = Number(petal.dataset.rot) * Math.PI / 180;
           const corners = [
             [item.box.x, item.box.y],
             [item.box.x + item.box.width, item.box.y],
@@ -315,14 +337,51 @@ try {
             [item.box.x + item.box.width, item.box.y + item.box.height],
           ];
           for (const [x, y] of corners) {
-            const dx = x - cx;
-            const dy = y - cy;
-            const radius = Math.hypot(dx, dy);
-            let angle = Math.atan2(dy, dx) * 180 / Math.PI;
-            while (angle < a0) angle += 360;
-            if (radius < r0 + 1 || radius > r1 - 1 || angle < a0 + 0.5 || angle > a1 - 0.5) {
-              issues.push(`${item.text} leaves its wedge`);
+            const dx = x - pcx;
+            const dy = y - pcy;
+            const lx = dx * Math.cos(-rot) - dy * Math.sin(-rot);
+            const ly = dx * Math.sin(-rot) + dy * Math.cos(-rot);
+            if ((lx * lx) / (rx * rx) + (ly * ly) / (ry * ry) > 1) {
+              issues.push(`${item.text} leaves its petal`);
             }
+          }
+        }
+        const stroke = Number.parseFloat(getComputedStyle(svg.querySelector('.casel-arc')).strokeWidth);
+        for (const cap of svg.querySelectorAll('rect.casel-capsule[data-arc]')) {
+          const arc = svg.querySelector(`.casel-arc[data-arc="${cap.dataset.arc}"]`);
+          const r = Number(arc.dataset.r);
+          const mx = Number(cap.getAttribute('x')) + Number(cap.getAttribute('width')) / 2;
+          const my = Number(cap.getAttribute('y')) + Number(cap.getAttribute('height')) / 2;
+          if (Math.abs(mx - cx) > 1 || Math.abs(my - (cy - r)) > 1) {
+            issues.push(`${cap.dataset.arc} capsule is not centered on its arc`);
+          }
+        }
+        for (const badge of svg.querySelectorAll('.casel-badge[data-arc="家庭與照顧者"], .casel-badge[data-arc="社區"]')) {
+          const arc = svg.querySelector(`.casel-arc[data-arc="${badge.dataset.arc}"]`);
+          const r = Number(arc.dataset.r);
+          const dist = Math.hypot(Number(badge.dataset.cx) - cx, Number(badge.dataset.cy) - cy);
+          if (Math.abs(dist - r) > stroke / 2) {
+            issues.push(`badge ${badge.dataset.arc} is outside its arc stroke`);
+          }
+        }
+        const selfPetal = svg.querySelector('.casel-petal.casel-fill-peach');
+        const third = svg.querySelector('.casel-badge[data-arc="自我覺察"]');
+        if (selfPetal && third) {
+          const dx = (Number(third.dataset.cx) - Number(selfPetal.dataset.cx)) / Number(selfPetal.dataset.rx);
+          const dy = (Number(third.dataset.cy) - Number(selfPetal.dataset.cy)) / Number(selfPetal.dataset.ry);
+          const norm = Math.hypot(dx, dy);
+          const edgeGap = Math.abs(norm - 1) * Math.min(Number(selfPetal.dataset.rx), Number(selfPetal.dataset.ry));
+          if (norm > 1 && edgeGap > 4) issues.push('badge 3 is more than 4px from the self-awareness petal');
+        }
+        if (window.innerWidth <= 390) {
+          for (const dot of svg.querySelectorAll('.casel-badge .casel-badge-dot')) {
+            const rendered = dot.getBoundingClientRect().width;
+            if (rendered < 22) issues.push(`badge renders at ${rendered.toFixed(1)}px`);
+          }
+        } else if (window.innerWidth >= 1280) {
+          for (const dot of svg.querySelectorAll('.casel-badge .casel-badge-dot')) {
+            const rendered = dot.getBoundingClientRect().width;
+            if (rendered < 24 || rendered > 26) issues.push(`badge renders at ${rendered.toFixed(1)}px`);
           }
         }
         const vb = svg.viewBox.baseVal;
