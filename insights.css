@@ -214,6 +214,7 @@
 .insights-page .casel-figure{margin:0;max-width:none;overflow:visible}
 .insights-page .casel-wheel{display:block;width:min(100%,640px);height:auto;margin-inline:auto;overflow:visible;font-family:var(--font)}
 .insights-page .casel-wheel .casel-horizon{stroke:var(--card-border);stroke-width:2}
+.insights-page .casel-wheel .casel-legend-swatch{fill:var(--peach);stroke:var(--peach-border);stroke-width:2}
 .insights-page .casel-caption{margin:12px 0 0;text-align:center;font-size:14px;line-height:1.6;color:var(--ink-soft)}
 .insights-page .casel-rings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 0;padding:0;list-style:none}
 .insights-page .casel-rings li{margin:0;padding:12px 14px;border:1px solid var(--card-border);border-radius:var(--radius-card);background:var(--card);box-shadow:var(--shadow-card)}

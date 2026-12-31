@@ -303,6 +303,12 @@ try {
         const cx = Number(svg.dataset.cx);
         const cy = Number(svg.dataset.cy);
         for (const item of boxes) {
+          if (item.el.classList.contains('casel-legend-label')) continue;
+          if (item.box.y + item.box.height > cy - 2) {
+            issues.push(`${item.text} crosses the horizon`);
+          }
+        }
+        for (const item of boxes) {
           if (!item.el.classList.contains('casel-wedge-label')) continue;
           const a0 = Number(item.el.dataset.a0);
           const a1 = Number(item.el.dataset.a1);
