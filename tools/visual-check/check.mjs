@@ -280,7 +280,7 @@ try {
     await page.close();
   }
 
-  for (const vp of [{ name: '1280', width: 1280, height: 800 }, { name: '390', width: 390, height: 844 }]) {
+  for (const vp of [{ name: '1440', width: 1440, height: 900 }, { name: '1280', width: 1280, height: 800 }, { name: '1024', width: 1024, height: 800 }, { name: '390', width: 390, height: 844 }]) {
     const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
     await page.goto(`http://127.0.0.1:${port}/sel-insights.html`, { waitUntil: 'load', timeout: 30000 });
     await page.evaluate(() => document.fonts.ready);
@@ -416,7 +416,7 @@ try {
         if (stickers.length !== 2) issues.push(`sticker count ${stickers.length}`);
         const figBox = marked.getBoundingClientRect();
         if (window.innerWidth >= 1280 && figBox.height > 520) issues.push(`marked figure height ${figBox.height.toFixed(1)}`);
-        const texts = [...marked.querySelectorAll('text, .casel-num, h3, p')];
+        const texts = [...marked.querySelectorAll('text, .casel-num, .casel-badge, .casel-petal, .casel-sun, h3, p')];
         if (window.innerWidth <= 600) {
           const wheel = marked.querySelector('.casel-wheel').getBoundingClientRect();
           if (figBox.height > wheel.height + 2) issues.push(`narrow figure extra space ${(figBox.height - wheel.height).toFixed(1)}`);
