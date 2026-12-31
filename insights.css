@@ -238,8 +238,8 @@
 .insights-page .casel-stage{position:relative;max-width:100%}
 .insights-page .casel-sticker{position:absolute;z-index:1;pointer-events:none;line-height:0}
 .insights-page .casel-sticker img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 18px rgba(112,77,49,.06))}
-.insights-page .casel-sticker-meerkats{left:54px;bottom:96px;width:186px;transform:rotate(-5deg)}
-.insights-page .casel-sticker-jessie{right:58px;bottom:137px;width:173px;transform:rotate(4deg)}
+.insights-page .casel-sticker-meerkats{left:133px;bottom:100px;width:109px;transform:rotate(-5deg)}
+.insights-page .casel-sticker-meerkat-big{right:105px;bottom:181px;width:79px;transform:rotate(4deg)}
 .insights-page .casel-figure-marked + .casel-notes{margin-top:calc(var(--block-gap) - 14.5px)}
 .insights-page .casel-notes{grid-template-columns:repeat(3,minmax(0,1fr))}
 .insights-page .casel-notes .card{background:var(--card);border-color:var(--card-border);border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
