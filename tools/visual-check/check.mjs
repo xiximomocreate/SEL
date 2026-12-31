@@ -285,7 +285,14 @@ try {
     await page.goto(`http://127.0.0.1:${port}/sel-insights.html`, { waitUntil: 'load', timeout: 30000 });
     await page.evaluate(() => document.fonts.ready);
     await page.locator('#ch8 .casel-figure-marked').scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => [...document.querySelectorAll('#ch8 .casel-sticker img')].every((img) => img.complete && img.naturalWidth > 0));
+    await page.waitForFunction(() => {
+      const imgs = [...document.querySelectorAll('#ch8 .casel-sticker img')];
+      if (imgs.length !== 2) return false;
+      if (window.innerWidth <= 600) {
+        return imgs.every((img) => getComputedStyle(img.closest('.casel-sticker')).display === 'none');
+      }
+      return imgs.every((img) => img.complete && img.naturalWidth > 8);
+    });
     const issues = await page.evaluate(() => {
       const issues = [];
       const wheels = [...document.querySelectorAll('svg.casel-wheel')];
@@ -410,13 +417,24 @@ try {
         const figBox = marked.getBoundingClientRect();
         if (window.innerWidth >= 1280 && figBox.height > 520) issues.push(`marked figure height ${figBox.height.toFixed(1)}`);
         const texts = [...marked.querySelectorAll('text, .casel-num, h3, p')];
-        for (const img of stickers) {
-          const box = img.getBoundingClientRect();
-          if (box.width < 8 || box.height < 8) issues.push(`${img.alt} did not render`);
-          for (const el of texts) {
-            const t = el.getBoundingClientRect();
-            if (box.left < t.right - 0.5 && box.right > t.left + 0.5 && box.top < t.bottom - 0.5 && box.bottom > t.top + 0.5) {
-              issues.push(`${img.alt} overlaps ${(el.textContent || '').trim().slice(0, 16)}`);
+        if (window.innerWidth <= 600) {
+          const wheel = marked.querySelector('.casel-wheel').getBoundingClientRect();
+          if (figBox.height > wheel.height + 2) issues.push(`narrow figure extra space ${(figBox.height - wheel.height).toFixed(1)}`);
+          for (const pic of marked.querySelectorAll('.casel-sticker')) {
+            const box = pic.getBoundingClientRect();
+            if (getComputedStyle(pic).display !== 'none' || box.width > 0 || box.height > 0) {
+              issues.push('sticker should be hidden on narrow screens');
+            }
+          }
+        } else {
+          for (const img of stickers) {
+            const box = img.getBoundingClientRect();
+            if (box.width < 8 || box.height < 8) issues.push(`${img.alt} did not render`);
+            for (const el of texts) {
+              const t = el.getBoundingClientRect();
+              if (box.left < t.right - 0.5 && box.right > t.left + 0.5 && box.top < t.bottom - 0.5 && box.bottom > t.top + 0.5) {
+                issues.push(`${img.alt} overlaps ${(el.textContent || '').trim().slice(0, 16)}`);
+              }
             }
           }
         }

@@ -263,11 +263,7 @@
 @media(max-width:600px){
   .insights-page .casel-figure{margin-inline:-16px}
   .insights-page .casel-wheel{width:100%}
-  .insights-page .casel-stage{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 12px;padding-bottom:4px}
-  .insights-page .casel-stage .casel-wheel{flex:1 0 100%;order:1}
-  .insights-page .casel-sticker{position:static;order:2;width:38%;margin-inline:16px}
-  .insights-page .casel-sticker-meerkats{transform:rotate(-3deg);width:48%}
-  .insights-page .casel-sticker-jessie{transform:rotate(3deg);width:31%}
+  .insights-page .casel-sticker{display:none}
   .insights-page .casel-caption,.insights-page .casel-rings{margin-inline:16px}
   .insights-page .casel-rings{grid-template-columns:1fr 1fr}
   .insights-page .casel-figure-marked + .casel-notes{margin-top:calc(var(--block-gap) - 9px)}
