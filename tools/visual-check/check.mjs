@@ -308,12 +308,19 @@ try {
             issues.push(`${item.text} crosses the horizon`);
           }
         }
+        const petals = [...svg.querySelectorAll('.casel-petal')];
         for (const item of boxes) {
           if (!item.el.classList.contains('casel-wedge-label')) continue;
-          const a0 = Number(item.el.dataset.a0);
-          const a1 = Number(item.el.dataset.a1);
-          const r0 = Number(item.el.dataset.r0);
-          const r1 = Number(item.el.dataset.r1);
+          const petal = petals.find((el) => Math.abs(Number(el.dataset.cx) - Number(item.el.getAttribute('x'))) < 1.5);
+          if (!petal) {
+            issues.push(`${item.text} has no petal`);
+            continue;
+          }
+          const pcx = Number(petal.dataset.cx);
+          const pcy = Number(petal.dataset.cy);
+          const rx = Number(petal.dataset.rx) - 4;
+          const ry = Number(petal.dataset.ry) - 4;
+          const rot = Number(petal.dataset.rot) * Math.PI / 180;
           const corners = [
             [item.box.x, item.box.y],
             [item.box.x + item.box.width, item.box.y],
@@ -321,14 +328,12 @@ try {
             [item.box.x + item.box.width, item.box.y + item.box.height],
           ];
           for (const [x, y] of corners) {
-            const dx = x - cx;
-            const dy = y - cy;
-            const radius = Math.hypot(dx, dy);
-            let angle = Math.atan2(dy, dx) * 180 / Math.PI;
-            if (angle < 0) angle += 360;
-            while (angle < a0) angle += 360;
-            if (radius < r0 + 1 || radius > r1 - 1 || angle < a0 + 0.5 || angle > a1 - 0.5) {
-              issues.push(`${item.text} leaves its wedge`);
+            const dx = x - pcx;
+            const dy = y - pcy;
+            const lx = dx * Math.cos(-rot) - dy * Math.sin(-rot);
+            const ly = dx * Math.sin(-rot) + dy * Math.cos(-rot);
+            if ((lx * lx) / (rx * rx) + (ly * ly) / (ry * ry) > 1) {
+              issues.push(`${item.text} leaves its petal`);
             }
           }
         }
