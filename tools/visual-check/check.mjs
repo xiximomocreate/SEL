@@ -325,13 +325,18 @@ try {
             }
           }
         }
+        const vb = svg.viewBox.baseVal;
+        const drawn = svg.getBBox();
+        if (drawn.x < vb.x + 8 || drawn.y < vb.y + 8 || drawn.x + drawn.width > vb.x + vb.width - 8 || drawn.y + drawn.height > vb.y + vb.height - 8) {
+          issues.push('wheel is clipped by its viewBox');
+        }
         if (window.innerWidth <= 390) {
-          const sizes = texts.map((el) => {
-            const svgBox = svg.getBoundingClientRect();
-            return parseFloat(getComputedStyle(el).fontSize) * svgBox.width / svg.viewBox.baseVal.width;
-          });
-          const avg = sizes.reduce((sum, n) => sum + n, 0) / sizes.length;
-          if (avg < 11) issues.push(`wheel font average ${avg.toFixed(1)}px`);
+          const svgBox = svg.getBoundingClientRect();
+          for (const el of texts) {
+            if (!el.classList.contains('casel-wedge-label') && !el.classList.contains('casel-ring-label')) continue;
+            const rendered = parseFloat(getComputedStyle(el).fontSize) * svgBox.width / vb.width;
+            if (rendered < 11) issues.push(`${el.textContent.trim()} renders at ${rendered.toFixed(1)}px`);
+          }
         }
       }
       return issues;
