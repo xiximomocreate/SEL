@@ -337,6 +337,44 @@ try {
             }
           }
         }
+        const stroke = Number.parseFloat(getComputedStyle(svg.querySelector('.casel-arc')).strokeWidth);
+        for (const cap of svg.querySelectorAll('rect.casel-capsule[data-arc]')) {
+          const arc = svg.querySelector(`.casel-arc[data-arc="${cap.dataset.arc}"]`);
+          const r = Number(arc.dataset.r);
+          const mx = Number(cap.getAttribute('x')) + Number(cap.getAttribute('width')) / 2;
+          const my = Number(cap.getAttribute('y')) + Number(cap.getAttribute('height')) / 2;
+          if (Math.abs(mx - cx) > 1 || Math.abs(my - (cy - r)) > 1) {
+            issues.push(`${cap.dataset.arc} capsule is not centered on its arc`);
+          }
+        }
+        for (const badge of svg.querySelectorAll('.casel-badge[data-arc="家庭與照顧者"], .casel-badge[data-arc="社區"]')) {
+          const arc = svg.querySelector(`.casel-arc[data-arc="${badge.dataset.arc}"]`);
+          const r = Number(arc.dataset.r);
+          const dist = Math.hypot(Number(badge.dataset.cx) - cx, Number(badge.dataset.cy) - cy);
+          if (Math.abs(dist - r) > stroke / 2) {
+            issues.push(`badge ${badge.dataset.arc} is outside its arc stroke`);
+          }
+        }
+        const selfPetal = svg.querySelector('.casel-petal.casel-fill-peach');
+        const third = svg.querySelector('.casel-badge[data-arc="自我覺察"]');
+        if (selfPetal && third) {
+          const dx = (Number(third.dataset.cx) - Number(selfPetal.dataset.cx)) / Number(selfPetal.dataset.rx);
+          const dy = (Number(third.dataset.cy) - Number(selfPetal.dataset.cy)) / Number(selfPetal.dataset.ry);
+          const norm = Math.hypot(dx, dy);
+          const edgeGap = Math.abs(norm - 1) * Math.min(Number(selfPetal.dataset.rx), Number(selfPetal.dataset.ry));
+          if (norm > 1 && edgeGap > 4) issues.push('badge 3 is more than 4px from the self-awareness petal');
+        }
+        if (window.innerWidth <= 390) {
+          for (const dot of svg.querySelectorAll('.casel-badge .casel-badge-dot')) {
+            const rendered = dot.getBoundingClientRect().width;
+            if (rendered < 22) issues.push(`badge renders at ${rendered.toFixed(1)}px`);
+          }
+        } else if (window.innerWidth >= 1280) {
+          for (const dot of svg.querySelectorAll('.casel-badge .casel-badge-dot')) {
+            const rendered = dot.getBoundingClientRect().width;
+            if (rendered < 24 || rendered > 26) issues.push(`badge renders at ${rendered.toFixed(1)}px`);
+          }
+        }
         const vb = svg.viewBox.baseVal;
         const drawn = svg.getBBox();
         if (drawn.x < vb.x + 8 || drawn.y < vb.y + 8 || drawn.x + drawn.width > vb.x + vb.width - 8 || drawn.y + drawn.height > vb.y + vb.height - 8) {
