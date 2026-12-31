@@ -412,6 +412,22 @@ try {
       const plain = document.querySelector('#ch1 .casel-figure');
       if (!marked) issues.push('chapter 8 marked figure is missing');
       if (plain && plain.querySelector('.casel-sticker')) issues.push('chapter 1 should not include stickers');
+      for (const fig of [plain, marked]) {
+        if (!fig) continue;
+        const clouds = [...fig.querySelectorAll('.casel-cloud')];
+        if (clouds.length !== 2) issues.push(`${fig.closest('section').id} cloud count ${clouds.length}`);
+        for (const cloud of clouds) {
+          const box = cloud.getBoundingClientRect();
+          if (box.width < 8 || box.height < 8) issues.push(`${fig.closest('section').id} cloud did not render`);
+          const anim = getComputedStyle(cloud).animationName;
+          if (anim !== 'none') issues.push(`${fig.closest('section').id} cloud animation should pause during checks`);
+        }
+      }
+      if (plain) {
+        const left = plain.querySelector('.casel-cloud-left')?.getBoundingClientRect();
+        const right = plain.querySelector('.casel-cloud-right')?.getBoundingClientRect();
+        if (left && right && right.width < left.width * 1.25) issues.push('right cloud should be clearly larger');
+      }
       if (marked) {
         const stickers = [...marked.querySelectorAll('.casel-sticker img')];
         if (stickers.length !== 3) issues.push(`sticker count ${stickers.length}`);
@@ -467,6 +483,10 @@ try {
             img.style.animation = 'none';
             img.style.transform = transform;
           });
+          document.querySelectorAll('#ch8 .casel-cloud').forEach((cloud) => {
+            cloud.style.animation = 'none';
+            cloud.style.transform = 'none';
+          });
         }, pose);
         frames.push(PNG.sync.read(await fig.screenshot()));
       }
@@ -493,6 +513,98 @@ try {
         }
         if (covered > 4) fail(`sel-insights.html ${vp.name}: sticker covers ${rect.name}`);
       }
+    }
+    for (const sel of ['#ch1 .casel-figure', '#ch8 .casel-figure-marked']) {
+      const fig = page.locator(sel);
+      await fig.scrollIntoViewIfNeeded();
+      const rects = await page.evaluate((figureSel) => {
+        const figBox = document.querySelector(figureSel).getBoundingClientRect();
+        return [...document.querySelectorAll(`${figureSel} text, ${figureSel} .casel-badge, ${figureSel} .casel-capsule`)].map((el) => {
+          const box = el.getBoundingClientRect();
+          return {
+            name: (el.textContent || el.getAttribute('class') || '').trim().slice(0, 16),
+            left: box.left - figBox.left,
+            top: box.top - figBox.top,
+            right: box.right - figBox.left,
+            bottom: box.bottom - figBox.top,
+          };
+        });
+      }, sel);
+      const poses = sel.includes('ch8') ? ['none', 'translate(5px,-2px)', 'translate(-5px,2px)'] : ['none'];
+      const frames = [];
+      for (const pose of poses) {
+        await page.evaluate(({ figureSel, transform }) => {
+          document.querySelectorAll(`${figureSel} .casel-cloud`).forEach((cloud) => {
+            cloud.style.animation = 'none';
+            cloud.style.transform = transform;
+          });
+        }, { figureSel: sel, transform: pose });
+        frames.push(PNG.sync.read(await fig.screenshot()));
+      }
+      await page.evaluate((figureSel) => {
+        document.querySelectorAll(`${figureSel} .casel-cloud`).forEach((cloud) => { cloud.style.visibility = 'hidden'; });
+      }, sel);
+      const hidden = PNG.sync.read(await fig.screenshot());
+      await page.evaluate((figureSel) => {
+        document.querySelectorAll(`${figureSel} .casel-cloud`).forEach((cloud) => { cloud.style.visibility = ''; });
+      }, sel);
+      for (const rect of rects) {
+        let covered = 0;
+        const x0 = Math.max(0, Math.floor(rect.left));
+        const y0 = Math.max(0, Math.floor(rect.top));
+        const x1 = Math.min(hidden.width - 1, Math.ceil(rect.right));
+        const y1 = Math.min(hidden.height - 1, Math.ceil(rect.bottom));
+        for (const shown of frames) {
+          for (let y = y0; y <= y1; y++) {
+            for (let x = x0; x <= x1; x++) {
+              const i = (shown.width * y + x) << 2;
+              const dr = Math.abs(shown.data[i] - hidden.data[i]);
+              const dg = Math.abs(shown.data[i + 1] - hidden.data[i + 1]);
+              const db = Math.abs(shown.data[i + 2] - hidden.data[i + 2]);
+              if (dr > 28 || dg > 28 || db > 28) covered += 1;
+            }
+          }
+        }
+        if (covered > 4) fail(`sel-insights.html ${vp.name}: cloud covers ${rect.name}`);
+      }
+    }
+    if (vp.width > 600) {
+      const fig = page.locator('#ch8 .casel-figure-marked');
+      await page.evaluate(() => {
+        document.querySelectorAll('#ch8 .casel-cloud').forEach((cloud) => {
+          cloud.style.animation = 'none';
+          cloud.style.transform = 'none';
+        });
+        document.querySelectorAll('#ch8 .casel-sticker img').forEach((img) => {
+          img.style.animation = 'none';
+          img.style.transform = 'translateY(-12px) rotate(3deg)';
+        });
+      });
+      const withMeerkats = PNG.sync.read(await fig.screenshot());
+      await page.evaluate(() => {
+        document.querySelectorAll('#ch8 .casel-sticker').forEach((el) => { el.style.visibility = 'hidden'; });
+      });
+      const withoutMeerkats = PNG.sync.read(await fig.screenshot());
+      const cloudBox = await page.evaluate(() => {
+        const figBox = document.querySelector('#ch8 .casel-figure-marked').getBoundingClientRect();
+        const box = document.querySelector('#ch8 .casel-cloud-right').getBoundingClientRect();
+        return { left: box.left - figBox.left, top: box.top - figBox.top, right: box.right - figBox.left, bottom: box.bottom - figBox.top };
+      });
+      let overlap = 0;
+      const x0 = Math.max(0, Math.floor(cloudBox.left));
+      const y0 = Math.max(0, Math.floor(cloudBox.top));
+      const x1 = Math.min(withMeerkats.width - 1, Math.ceil(cloudBox.right));
+      const y1 = Math.min(withMeerkats.height - 1, Math.ceil(cloudBox.bottom));
+      for (let y = y0; y <= y1; y++) {
+        for (let x = x0; x <= x1; x++) {
+          const i = (withMeerkats.width * y + x) << 2;
+          const dr = Math.abs(withMeerkats.data[i] - withoutMeerkats.data[i]);
+          const dg = Math.abs(withMeerkats.data[i + 1] - withoutMeerkats.data[i + 1]);
+          const db = Math.abs(withMeerkats.data[i + 2] - withoutMeerkats.data[i + 2]);
+          if (dr > 28 || dg > 28 || db > 28) overlap += 1;
+        }
+      }
+      if (overlap > 4) fail(`sel-insights.html ${vp.name}: right cloud touches a meerkat`);
     }
     checks += 1;
     await page.close();
