@@ -84,6 +84,55 @@
 - 架構圖與標注卡只用 `brand.css` token：粉彩底、`--card`、`--card-border`、`--shadow-card`、`--radius-card`、`--font`、`--ink`、`--ink-soft`。
 - CHAPTER 08 標注版用三張去背狐獴從兩側抱住半彩虹：左側是橘色領巾，寬度 `81px`，位置 `left: 147px`、`bottom: 87px`，旋轉 `4deg`；右側是藍色領巾，寬度 `60px`，位置 `right: 128px`、`bottom: 193px`，旋轉 `-5deg`，以及黃色領巾，寬度 `46px`，位置 `right: 72px`、`bottom: 193px`，旋轉 `3deg`。右側兩隻合計約 `109px`。左側較低，右側較高。圖檔是業主提供的去背 PNG，頁面使用等比 WebP，並保留 PNG 備援；不加白框、不改繪。影子用柔和的 `drop-shadow`。三隻各自飄動，節奏與首頁英雄區表情相同：`5s ease-in-out`，位移 `12px`，旋轉從 `-2deg` 到 `3deg`，delay 分別為 `0s`、`-1.2s`、`-2.4s`。外層負責定位旋轉，內層圖片負責飄動。`prefers-reduced-motion: reduce` 時停止動畫。飄動的整個位移範圍內都不可蓋住環名膠囊、①②③ 圓點、五個能力圓、中央太陽、圖例或任何文字。窄螢幕（寬度 ≤600px）三張都隱藏（`display:none`），不保留空白，也不下載圖檔。CHAPTER 01 不加貼紙。
 
+## 陰影節制
+
+盤點條件是 1280 寬、靜止狀態、瀏覽器實際算出的 `box-shadow`。頁面區塊、頁首、頁尾與大型說明容器靠底色、細框線和留白分層。陰影只留給少數浮起來的小卡、相框與媒體框。
+
+### 不用陰影
+
+| 元素 | 實際處理 |
+| --- | --- |
+| `section`、`header.nav`、`footer`、`.wrap` | 無陰影。頁首只有 `1px solid #E9D9C6` 底線 |
+| `#about .about-extension` | 無陰影。`1px solid #E6D8C7`，底色 `#FFFEFB`，圓角 `24px` |
+| `.v2-feeling` | 無陰影。`1px solid #E9D9C6`，底色 `#FFF8EC` |
+| `.v2-age-filter`、`.v2-faq-list details` | 無陰影。`1px solid #E9D9C6` |
+| `.v2-note`、`.v2-pills span`、`.btn` | 無陰影。按鈕不再使用舊的 `0 5px 0` 硬影 |
+| `.footer-privacy` | 無陰影。`1px solid #E6D8C7` |
+
+### 可以使用的陰影
+
+| 元素 | 實際陰影 |
+| --- | --- |
+| `#about .pillar`、`#sel .bubble` | `0 8px 22px rgba(112,77,49,.07)` |
+| `#mindful .gallery img` | `0 8px 22px rgba(112,77,49,.08)` |
+| `#courses .course` | `0 8px 24px rgba(112,77,49,.07)` |
+| `.mentor-pillar.mentor-integrated` | `0 6px 18px rgba(112,77,49,.04)` |
+| `.hero .eyebrow` | `0 3px 10px rgba(112,77,49,.05)` |
+| `.hero-art .photo` | `0 18px 38px rgba(112,77,49,.15)` |
+| `#sel .photo`、`#art .photo` | `0 12px 28px rgba(112,77,49,.12)` |
+| `#teacher .mentor-portrait .photo` | `0 8px 24px rgba(112,77,49,.08)` |
+| `.moment-card`、`#youtube .video-box` | `0 12px 32px rgba(112,77,49,.10)` |
+| `.emotion-stage .emotion-orb` | `0 10px 24px rgba(112,77,49,.10)` |
+| `#signup .channel` | `0 7px 18px rgba(112,77,49,.07)` |
+
+### 首頁仍看得到的大型容器陰影
+
+這三個大型容器目前仍有很淡的陰影，內頁不要再加重：
+
+| 元素 | 實際陰影 |
+| --- | --- |
+| `.insight-panel` | `0 9px 25px rgba(112,77,49,.08)` |
+| `.calendar-card` | `0 10px 28px rgba(112,77,49,.06)` |
+| `.form-card` | `0 8px 24px rgba(73,55,47,.055)` |
+
+規則：
+
+1. 上下區塊與大型說明容器不用陰影。分層用 `1px` 細框、底色和留白。`#about .about-extension` 是這類容器的基準。
+2. 陰影只留給少數浮起的小卡、照片框、影片框與情緒圓。常用值是 `0 8px 22px rgba(112,77,49,.07)`，更淡的小卡可用 `0 6px 18px rgba(112,77,49,.04)`。
+3. 內頁若同類元素的陰影比首頁更深、更大，或首頁同類元素沒有陰影，就應拿掉或改回細框。
+4. 對話框、手機選單與 hover 不列入 1280 靜止盤點。`.emotion-reader` 打開時是 `0 16px 60px #49372F33`。
+5. 不要在已有底色或框線的容器裡再放一層有陰影的卡片。內層卡片用 `--paper` 底和 `1px solid var(--card-border)`，不加陰影，才能和 `--cream` 底分開。卡片間距參考首頁 1280 實測：`.v2-feeling` 之間 `16px`，`.mentor-pillars` 之間 `18px`，`#about .pillar` 之間 `20px`，`#courses .course` 之間 `26px`。
+
 ## 對照方式
 
 1. 首頁仍是視覺基準。抽出或改寫 `brand.css` 後，首頁在 1280 與 390 的畫面應維持不變。
