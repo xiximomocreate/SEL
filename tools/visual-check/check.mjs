@@ -279,6 +279,72 @@ try {
     checks += 1;
     await page.close();
   }
+
+  for (const vp of [{ name: '1280', width: 1280, height: 800 }, { name: '390', width: 390, height: 844 }]) {
+    const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
+    await page.goto(`http://127.0.0.1:${port}/sel-insights.html`, { waitUntil: 'load', timeout: 30000 });
+    await page.evaluate(() => document.fonts.ready);
+    const issues = await page.evaluate(() => {
+      const issues = [];
+      const wheels = [...document.querySelectorAll('svg.casel-wheel')];
+      if (wheels.length !== 2) issues.push(`wheel count ${wheels.length}`);
+      for (const svg of wheels) {
+        const texts = [...svg.querySelectorAll('text')].filter((el) => getComputedStyle(el).display !== 'none' && el.textContent.trim());
+        const boxes = texts.map((el) => ({ el, text: el.textContent.trim(), box: el.getBBox() }));
+        for (let i = 0; i < boxes.length; i++) {
+          for (let j = i + 1; j < boxes.length; j++) {
+            const a = boxes[i].box;
+            const b = boxes[j].box;
+            if (a.x < b.x + b.width - 0.5 && a.x + a.width > b.x + 0.5 && a.y < b.y + b.height - 0.5 && a.y + a.height > b.y + 0.5) {
+              issues.push(`${boxes[i].text} overlaps ${boxes[j].text}`);
+            }
+          }
+        }
+        const cx = 470;
+        const cy = 470;
+        for (const item of boxes) {
+          if (!item.el.classList.contains('casel-wedge-label')) continue;
+          const a0 = Number(item.el.dataset.a0);
+          const a1 = Number(item.el.dataset.a1);
+          const r0 = Number(item.el.dataset.r0);
+          const r1 = Number(item.el.dataset.r1);
+          const corners = [
+            [item.box.x, item.box.y],
+            [item.box.x + item.box.width, item.box.y],
+            [item.box.x, item.box.y + item.box.height],
+            [item.box.x + item.box.width, item.box.y + item.box.height],
+          ];
+          for (const [x, y] of corners) {
+            const dx = x - cx;
+            const dy = y - cy;
+            const radius = Math.hypot(dx, dy);
+            let angle = Math.atan2(dy, dx) * 180 / Math.PI;
+            while (angle < a0) angle += 360;
+            if (radius < r0 + 1 || radius > r1 - 1 || angle < a0 + 0.5 || angle > a1 - 0.5) {
+              issues.push(`${item.text} leaves its wedge`);
+            }
+          }
+        }
+        const vb = svg.viewBox.baseVal;
+        const drawn = svg.getBBox();
+        if (drawn.x < vb.x + 8 || drawn.y < vb.y + 8 || drawn.x + drawn.width > vb.x + vb.width - 8 || drawn.y + drawn.height > vb.y + vb.height - 8) {
+          issues.push('wheel is clipped by its viewBox');
+        }
+        if (window.innerWidth <= 390) {
+          const svgBox = svg.getBoundingClientRect();
+          for (const el of texts) {
+            if (!el.classList.contains('casel-wedge-label') && !el.classList.contains('casel-ring-label')) continue;
+            const rendered = parseFloat(getComputedStyle(el).fontSize) * svgBox.width / vb.width;
+            if (rendered < 11) issues.push(`${el.textContent.trim()} renders at ${rendered.toFixed(1)}px`);
+          }
+        }
+      }
+      return issues;
+    });
+    for (const issue of issues) fail(`sel-insights.html ${vp.name}: ${issue}`);
+    checks += 1;
+    await page.close();
+  }
 } finally {
   await browser.close();
   server.close();
