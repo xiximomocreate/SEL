@@ -282,12 +282,13 @@ try {
 
   for (const vp of [{ name: '1440', width: 1440, height: 900 }, { name: '1280', width: 1280, height: 800 }, { name: '1024', width: 1024, height: 800 }, { name: '390', width: 390, height: 844 }]) {
     const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(`http://127.0.0.1:${port}/sel-insights.html`, { waitUntil: 'load', timeout: 30000 });
     await page.evaluate(() => document.fonts.ready);
     await page.locator('#ch8 .casel-figure-marked').scrollIntoViewIfNeeded();
     await page.waitForFunction(() => {
       const imgs = [...document.querySelectorAll('#ch8 .casel-sticker img')];
-      if (imgs.length !== 2) return false;
+      if (imgs.length !== 3) return false;
       if (window.innerWidth <= 600) {
         return imgs.every((img) => getComputedStyle(img.closest('.casel-sticker')).display === 'none');
       }
@@ -413,7 +414,7 @@ try {
       if (plain && plain.querySelector('.casel-sticker')) issues.push('chapter 1 should not include stickers');
       if (marked) {
         const stickers = [...marked.querySelectorAll('.casel-sticker img')];
-        if (stickers.length !== 2) issues.push(`sticker count ${stickers.length}`);
+        if (stickers.length !== 3) issues.push(`sticker count ${stickers.length}`);
         const figBox = marked.getBoundingClientRect();
         if (window.innerWidth >= 1280 && figBox.height > 520) issues.push(`marked figure height ${figBox.height.toFixed(1)}`);
         if (window.innerWidth <= 600) {
@@ -453,7 +454,22 @@ try {
           };
         });
       });
-      const shown = PNG.sync.read(await fig.screenshot());
+      const poses = [
+        'none',
+        'translateY(0) rotate(-2deg)',
+        'translateY(-6px) rotate(0.5deg)',
+        'translateY(-12px) rotate(3deg)',
+      ];
+      const frames = [];
+      for (const pose of poses) {
+        await page.evaluate((transform) => {
+          document.querySelectorAll('#ch8 .casel-sticker img').forEach((img) => {
+            img.style.animation = 'none';
+            img.style.transform = transform;
+          });
+        }, pose);
+        frames.push(PNG.sync.read(await fig.screenshot()));
+      }
       await page.evaluate(() => {
         document.querySelectorAll('#ch8 .casel-sticker').forEach((el) => { el.style.visibility = 'hidden'; });
       });
@@ -462,15 +478,17 @@ try {
         let covered = 0;
         const x0 = Math.max(0, Math.floor(rect.left));
         const y0 = Math.max(0, Math.floor(rect.top));
-        const x1 = Math.min(shown.width - 1, Math.ceil(rect.right));
-        const y1 = Math.min(shown.height - 1, Math.ceil(rect.bottom));
-        for (let y = y0; y <= y1; y++) {
-          for (let x = x0; x <= x1; x++) {
-            const i = (shown.width * y + x) << 2;
-            const dr = Math.abs(shown.data[i] - hidden.data[i]);
-            const dg = Math.abs(shown.data[i + 1] - hidden.data[i + 1]);
-            const db = Math.abs(shown.data[i + 2] - hidden.data[i + 2]);
-            if (dr > 28 || dg > 28 || db > 28) covered += 1;
+        const x1 = Math.min(hidden.width - 1, Math.ceil(rect.right));
+        const y1 = Math.min(hidden.height - 1, Math.ceil(rect.bottom));
+        for (const shown of frames) {
+          for (let y = y0; y <= y1; y++) {
+            for (let x = x0; x <= x1; x++) {
+              const i = (shown.width * y + x) << 2;
+              const dr = Math.abs(shown.data[i] - hidden.data[i]);
+              const dg = Math.abs(shown.data[i + 1] - hidden.data[i + 1]);
+              const db = Math.abs(shown.data[i + 2] - hidden.data[i + 2]);
+              if (dr > 28 || dg > 28 || db > 28) covered += 1;
+            }
           }
         }
         if (covered > 4) fail(`sel-insights.html ${vp.name}: sticker covers ${rect.name}`);
