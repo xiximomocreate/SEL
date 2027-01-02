@@ -179,6 +179,23 @@ try {
       if (!response || response.status() !== 200) fail(`${file} ${vp.name}: status ${response && response.status()}`);
       if (errors.length) fail(`${file} ${vp.name}: console ${errors.join(' | ')}`);
 
+      if (file.startsWith('sel-book-')) {
+        const cover = await page.evaluate(async () => {
+          const img = document.querySelector('.insight-panel.video-hero > img.book-cover');
+          if (!img) return 'missing cover';
+          if (!img.complete) {
+            await new Promise((resolve) => {
+              img.addEventListener('load', resolve, { once: true });
+              img.addEventListener('error', resolve, { once: true });
+              setTimeout(resolve, 4000);
+            });
+          }
+          if (!img.complete || img.naturalWidth < 1) return 'cover did not load';
+          return '';
+        });
+        if (cover) fail(`${file} ${vp.name}: ${cover}`);
+      }
+
       if (file !== 'index.html') {
         const result = await page.evaluate(() => {
           const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
