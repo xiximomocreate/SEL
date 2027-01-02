@@ -26,6 +26,17 @@ const pages = [
   'sel-video-09-worry-and-anxiety.html',
   'sel-video-10-making-friends.html',
   'sel-video-11-conflict-and-speaking-up.html',
+  'sel-books.html',
+  'sel-book-01-mixed-colors.html',
+  'sel-book-02-piglet-dont-cry.html',
+  'sel-book-03-really-want-to-win.html',
+  'sel-book-04-elephant-afraid-of-dark.html',
+  'sel-book-05-wont-let-go.html',
+  'sel-book-06-beautiful-rainy-day.html',
+  'sel-book-07-samishi-worries.html',
+  'sel-book-08-bob-the-artist.html',
+  'sel-book-09-lost-beloved-thing.html',
+  'sel-book-10-little-wir.html',
 ];
 const viewports = [
   { name: '1280', width: 1280, height: 800 },
@@ -215,6 +226,13 @@ try {
           const epCard = document.querySelector('.video-guide-page .card');
           if (epCard) {
             const cs = getComputedStyle(epCard);
+            if (cs.backgroundColor !== 'rgb(255, 254, 251)') issues.push(`card bg ${cs.backgroundColor}`);
+            if (cs.borderTopColor !== 'rgb(233, 217, 198)') issues.push(`card border ${cs.borderTopColor}`);
+            if (cs.boxShadow !== 'none') issues.push(`card shadow ${cs.boxShadow}`);
+          }
+          const bookCard = document.querySelector('.book-shelf-page .card, .book-guide-page .card');
+          if (bookCard) {
+            const cs = getComputedStyle(bookCard);
             if (cs.backgroundColor !== 'rgb(255, 254, 251)') issues.push(`card bg ${cs.backgroundColor}`);
             if (cs.borderTopColor !== 'rgb(233, 217, 198)') issues.push(`card border ${cs.borderTopColor}`);
             if (cs.boxShadow !== 'none') issues.push(`card shadow ${cs.boxShadow}`);
