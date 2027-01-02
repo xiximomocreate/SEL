@@ -202,6 +202,8 @@ try {
             if (cs.fontSize !== '13px') issues.push(`kicker size ${cs.fontSize}`);
             if (cs.borderRadius !== '99px') issues.push(`kicker radius ${cs.borderRadius}`);
             if (cs.paddingTop !== '5px' || cs.paddingLeft !== '15px') issues.push(`kicker padding ${cs.padding}`);
+            if (cs.backgroundColor !== 'rgb(255, 254, 251)') issues.push(`kicker bg ${cs.backgroundColor}`);
+            if (cs.color !== 'rgb(82, 111, 77)') issues.push(`kicker color ${cs.color}`);
           }
           const volCard = document.querySelector('.life-story-page .moment, .life-story-page #games .card');
           if (volCard) {

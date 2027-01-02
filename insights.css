@@ -121,7 +121,7 @@
 .insights-page .insight-panel.sky{background:var(--sky-l);border-color:var(--sky-border)}
 .insights-page .insight-panel.lav{background:var(--lav-l);border-color:var(--lav-border)}
 .insights-page .insight-panel.peach p,.insights-page .insight-panel.peach .meta{color:var(--ink)}
-.insights-page .insight-panel .insight-kicker{color:#3C8F64}
+.insights-page .insight-panel .insight-kicker{background:var(--paper);color:#526F4D}
 
 /* Life-situation story pages only. Hub TOC and CHAPTER styles stay unchanged. */
 .life-story-page .insight-panel{margin-bottom:6px}
@@ -164,7 +164,7 @@
 .video-guide-page.theme-lav{--theme-pill-bg:var(--lav-l);--theme-pill-border:#7E66A3;--theme-pill-ink:#413354;--theme-now:#6B548F}
 .video-guide-page .insight-panel.video-hero{grid-template-columns:1fr;margin-bottom:6px}
 .video-guide-page .video-hero h1{font-size:clamp(26px,4.4vw,40px);overflow-wrap:break-word;text-wrap:balance}
-.video-guide-page .video-hero .insight-kicker{color:var(--theme-pill-ink);background:var(--theme-pill-bg)}
+.video-guide-page .video-hero .insight-kicker{background:var(--paper);color:#526F4D}
 .video-guide-page .intro{margin-top:28px;text-wrap:pretty}
 .video-guide-page .video-hero p{text-wrap:pretty}
 .video-guide-page .card{background:var(--card);border:1px solid var(--card-border);box-shadow:var(--shadow-card)}
