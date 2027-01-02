@@ -203,9 +203,16 @@ try {
             if (cs.borderRadius !== '99px') issues.push(`kicker radius ${cs.borderRadius}`);
             if (cs.paddingTop !== '5px' || cs.paddingLeft !== '15px') issues.push(`kicker padding ${cs.padding}`);
           }
-          const warmCard = document.querySelector('.life-story-page .moment, .video-guide-page .card, .life-story-page #games .card');
-          if (warmCard) {
-            const cs = getComputedStyle(warmCard);
+          const volCard = document.querySelector('.life-story-page .moment, .life-story-page #games .card');
+          if (volCard) {
+            const cs = getComputedStyle(volCard);
+            if (cs.backgroundColor !== 'rgb(255, 254, 251)') issues.push(`card bg ${cs.backgroundColor}`);
+            if (cs.borderTopColor !== 'rgb(233, 217, 198)') issues.push(`card border ${cs.borderTopColor}`);
+            if (cs.boxShadow !== 'none') issues.push(`card shadow ${cs.boxShadow}`);
+          }
+          const epCard = document.querySelector('.video-guide-page .card');
+          if (epCard) {
+            const cs = getComputedStyle(epCard);
             if (cs.backgroundColor !== 'rgb(255, 248, 236)') issues.push(`card bg ${cs.backgroundColor}`);
             if (cs.borderTopColor !== 'rgb(233, 217, 198)') issues.push(`card border ${cs.borderTopColor}`);
             if (cs.boxShadow === 'none') issues.push('card shadow missing');

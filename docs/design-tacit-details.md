@@ -133,6 +133,8 @@
 4. 對話框、手機選單與 hover 不列入 1280 靜止盤點。`.emotion-reader` 打開時是 `0 16px 60px #49372F33`。
 5. 不要在已有底色或框線的容器裡再放一層有陰影的卡片。內層卡片用 `--paper` 底和 `1px solid var(--card-border)`，不加陰影，才能和 `--cream` 底分開。卡片間距參考首頁 1280 實測：`.v2-feeling` 之間 `16px`，`.mentor-pillars` 之間 `18px`，`#about .pillar` 之間 `20px`，`#courses .course` 之間 `26px`。
 
+總覽與 VOL 02–05 已套用，EP 尚未套用。
+
 ## 對照方式
 
 1. 首頁仍是視覺基準。抽出或改寫 `brand.css` 後，首頁在 1280 與 390 的畫面應維持不變。
