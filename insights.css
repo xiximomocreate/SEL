@@ -79,8 +79,8 @@
 .insights-page .insight-course-cta .insight-link:hover{background:#B7D0B1}
 
 /* V3.4 Editorial Illustration — Chapter 03, content-first */
-.insights-page #ch3 .editorial-illustration{display:flex;align-items:center;justify-content:center;min-width:0;margin:0 0 14px}
-.insights-page #ch3 .editorial-illustration svg{display:block;width:min(180px,100%);height:auto;aspect-ratio:3/2;flex:none}
+.insights-page #ch4 .editorial-illustration{display:flex;align-items:center;justify-content:center;min-width:0;margin:0 0 14px}
+.insights-page #ch4 .editorial-illustration svg{display:block;width:min(180px,100%);height:auto;aspect-ratio:3/2;flex:none}
 
 /* V3.4 life-situation articles: card links, lists, series nav. No L2 menu. */
 .insights-page a.card{display:block;color:inherit;text-decoration:none}
@@ -244,10 +244,10 @@
 .insights-page .casel-sticker-mo3{right:72px;bottom:193px;width:46px;transform:rotate(3deg)}
 .insights-page .casel-sticker-mo3 img{animation-delay:-2.4s}
 @keyframes casel-meerkat-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(3deg)}}
-.insights-page #ch8 .casel-cloud{transform-box:fill-box;transform-origin:center;animation:casel-cloud-drift 8s ease-in-out infinite}
-.insights-page #ch8 .casel-cloud-right{animation-delay:-3.4s;animation-direction:reverse}
+.insights-page .casel-figure-marked .casel-cloud{transform-box:fill-box;transform-origin:center;animation:casel-cloud-drift 8s ease-in-out infinite}
+.insights-page .casel-figure-marked .casel-cloud-right{animation-delay:-3.4s;animation-direction:reverse}
 @keyframes casel-cloud-drift{0%,100%{transform:translate(0,0)}50%{transform:translate(5px,-2px)}}
-@media(prefers-reduced-motion:reduce){.insights-page .casel-sticker img,.insights-page #ch8 .casel-cloud{animation:none}}
+@media(prefers-reduced-motion:reduce){.insights-page .casel-sticker img,.insights-page .casel-figure-marked .casel-cloud{animation:none}}
 .insights-page .casel-figure-marked + .casel-notes{margin-top:calc(var(--block-gap) - 14.5px)}
 .insights-page .casel-notes{grid-template-columns:repeat(3,minmax(0,1fr))}
 .insights-page .casel-notes .card{background:var(--card);border-color:var(--card-border);border-radius:var(--radius-card);box-shadow:var(--shadow-card)}

@@ -292,9 +292,9 @@ try {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(`http://127.0.0.1:${port}/sel-insights.html`, { waitUntil: 'load', timeout: 30000 });
     await page.evaluate(() => document.fonts.ready);
-    await page.locator('#ch8 .casel-figure-marked').scrollIntoViewIfNeeded();
+    await page.locator('#ch1 .casel-figure-marked').scrollIntoViewIfNeeded();
     await page.waitForFunction(() => {
-      const imgs = [...document.querySelectorAll('#ch8 .casel-sticker img')];
+      const imgs = [...document.querySelectorAll('#ch1 .casel-sticker img')];
       if (imgs.length !== 3) return false;
       if (window.innerWidth <= 600) {
         return imgs.every((img) => getComputedStyle(img.closest('.casel-sticker')).display === 'none');
@@ -304,7 +304,7 @@ try {
     const issues = await page.evaluate(() => {
       const issues = [];
       const wheels = [...document.querySelectorAll('svg.casel-wheel')];
-      if (wheels.length !== 2) issues.push(`wheel count ${wheels.length}`);
+      if (wheels.length !== 1) issues.push(`wheel count ${wheels.length}`);
       for (const svg of wheels) {
         const texts = [...svg.querySelectorAll('text')].filter((el) => getComputedStyle(el).display !== 'none' && el.textContent.trim());
         const boxes = texts.map((el) => ({ el, text: el.textContent.trim(), box: el.getBBox() }));
@@ -415,24 +415,22 @@ try {
           }
         }
       }
-      const marked = document.querySelector('#ch8 .casel-figure-marked');
-      const plain = document.querySelector('#ch1 .casel-figure');
-      if (!marked) issues.push('chapter 8 marked figure is missing');
-      if (plain && plain.querySelector('.casel-sticker')) issues.push('chapter 1 should not include stickers');
-      for (const fig of [plain, marked]) {
-        if (!fig) continue;
-        const clouds = [...fig.querySelectorAll('.casel-cloud')];
-        if (clouds.length !== 2) issues.push(`${fig.closest('section').id} cloud count ${clouds.length}`);
+      const figures = [...document.querySelectorAll('.casel-figure')];
+      if (figures.length !== 1) issues.push(`architecture figure count ${figures.length}`);
+      if (document.querySelector('#ch2 .casel-figure')) issues.push('chapter 2 should not include a casel figure');
+      const marked = document.querySelector('#ch1 .casel-figure-marked');
+      if (!marked) issues.push('chapter 1 marked figure is missing');
+      if (marked) {
+        const clouds = [...marked.querySelectorAll('.casel-cloud')];
+        if (clouds.length !== 2) issues.push(`ch1 cloud count ${clouds.length}`);
         for (const cloud of clouds) {
           const box = cloud.getBoundingClientRect();
-          if (box.width < 8 || box.height < 8) issues.push(`${fig.closest('section').id} cloud did not render`);
+          if (box.width < 8 || box.height < 8) issues.push('ch1 cloud did not render');
           const anim = getComputedStyle(cloud).animationName;
-          if (anim !== 'none') issues.push(`${fig.closest('section').id} cloud animation should pause during checks`);
+          if (anim !== 'none') issues.push('ch1 cloud animation should pause during checks');
         }
-      }
-      if (plain) {
-        const left = plain.querySelector('.casel-cloud-left')?.getBoundingClientRect();
-        const right = plain.querySelector('.casel-cloud-right')?.getBoundingClientRect();
+        const left = marked.querySelector('.casel-cloud-left')?.getBoundingClientRect();
+        const right = marked.querySelector('.casel-cloud-right')?.getBoundingClientRect();
         if (left && right && right.width < left.width * 1.25) issues.push('right cloud should be clearly larger');
       }
       if (marked) {
@@ -463,10 +461,10 @@ try {
     });
     for (const issue of issues) fail(`sel-insights.html ${vp.name}: ${issue}`);
     if (vp.width > 600) {
-      const fig = page.locator('#ch8 .casel-figure-marked');
+      const fig = page.locator('#ch1 .casel-figure-marked');
       const rects = await page.evaluate(() => {
-        const figBox = document.querySelector('#ch8 .casel-figure-marked').getBoundingClientRect();
-        return [...document.querySelectorAll('#ch8 .casel-figure-marked text, #ch8 .casel-figure-marked .casel-badge, #ch8 .casel-figure-marked .casel-petal, #ch8 .casel-figure-marked .casel-sun')].map((el) => {
+        const figBox = document.querySelector('#ch1 .casel-figure-marked').getBoundingClientRect();
+        return [...document.querySelectorAll('#ch1 .casel-figure-marked text, #ch1 .casel-figure-marked .casel-badge, #ch1 .casel-figure-marked .casel-petal, #ch1 .casel-figure-marked .casel-sun')].map((el) => {
           const box = el.getBoundingClientRect();
           return {
             name: (el.textContent || el.getAttribute('class') || '').trim().slice(0, 16),
@@ -486,11 +484,11 @@ try {
       const frames = [];
       for (const pose of poses) {
         await page.evaluate((transform) => {
-          document.querySelectorAll('#ch8 .casel-sticker img').forEach((img) => {
+          document.querySelectorAll('#ch1 .casel-sticker img').forEach((img) => {
             img.style.animation = 'none';
             img.style.transform = transform;
           });
-          document.querySelectorAll('#ch8 .casel-cloud').forEach((cloud) => {
+          document.querySelectorAll('#ch1 .casel-cloud').forEach((cloud) => {
             cloud.style.animation = 'none';
             cloud.style.transform = 'none';
           });
@@ -498,7 +496,7 @@ try {
         frames.push(PNG.sync.read(await fig.screenshot()));
       }
       await page.evaluate(() => {
-        document.querySelectorAll('#ch8 .casel-sticker').forEach((el) => { el.style.visibility = 'hidden'; });
+        document.querySelectorAll('#ch1 .casel-sticker').forEach((el) => { el.style.visibility = 'hidden'; });
       });
       const hidden = PNG.sync.read(await fig.screenshot());
       for (const rect of rects) {
@@ -521,7 +519,8 @@ try {
         if (covered > 4) fail(`sel-insights.html ${vp.name}: sticker covers ${rect.name}`);
       }
     }
-    for (const sel of ['#ch1 .casel-figure', '#ch8 .casel-figure-marked']) {
+    {
+      const sel = '#ch1 .casel-figure-marked';
       const fig = page.locator(sel);
       await fig.scrollIntoViewIfNeeded();
       const rects = await page.evaluate((figureSel) => {
@@ -537,7 +536,7 @@ try {
           };
         });
       }, sel);
-      const poses = sel.includes('ch8') ? ['none', 'translate(5px,-2px)', 'translate(-5px,2px)'] : ['none'];
+      const poses = ['none', 'translate(5px,-2px)', 'translate(-5px,2px)'];
       const frames = [];
       for (const pose of poses) {
         await page.evaluate(({ figureSel, transform }) => {
@@ -576,25 +575,25 @@ try {
       }
     }
     if (vp.width > 600) {
-      const fig = page.locator('#ch8 .casel-figure-marked');
+      const fig = page.locator('#ch1 .casel-figure-marked');
       await page.evaluate(() => {
-        document.querySelectorAll('#ch8 .casel-cloud').forEach((cloud) => {
+        document.querySelectorAll('#ch1 .casel-cloud').forEach((cloud) => {
           cloud.style.animation = 'none';
           cloud.style.transform = 'none';
         });
-        document.querySelectorAll('#ch8 .casel-sticker img').forEach((img) => {
+        document.querySelectorAll('#ch1 .casel-sticker img').forEach((img) => {
           img.style.animation = 'none';
           img.style.transform = 'translateY(-12px) rotate(3deg)';
         });
       });
       const withMeerkats = PNG.sync.read(await fig.screenshot());
       await page.evaluate(() => {
-        document.querySelectorAll('#ch8 .casel-sticker').forEach((el) => { el.style.visibility = 'hidden'; });
+        document.querySelectorAll('#ch1 .casel-sticker').forEach((el) => { el.style.visibility = 'hidden'; });
       });
       const withoutMeerkats = PNG.sync.read(await fig.screenshot());
       const cloudBox = await page.evaluate(() => {
-        const figBox = document.querySelector('#ch8 .casel-figure-marked').getBoundingClientRect();
-        const box = document.querySelector('#ch8 .casel-cloud-right').getBoundingClientRect();
+        const figBox = document.querySelector('#ch1 .casel-figure-marked').getBoundingClientRect();
+        const box = document.querySelector('#ch1 .casel-cloud-right').getBoundingClientRect();
         return { left: box.left - figBox.left, top: box.top - figBox.top, right: box.right - figBox.left, bottom: box.bottom - figBox.top };
       });
       let overlap = 0;
