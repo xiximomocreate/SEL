@@ -279,3 +279,25 @@
   .insights-page .casel-num{width:24px;height:24px}
   .insights-page .casel-wheel .casel-badge-dot{r:25px}
 }
+
+/* Shadow restraint for overview and VOL. 02–05. EP and homepage stay unchanged. */
+.insights-page:not(.video-guide-page) .card,
+.insights-page:not(.video-guide-page) .card.moment,
+.insights-page:not(.video-guide-page) #moments .card,
+.insights-page:not(.video-guide-page) #games .grid .card,
+.insights-page:not(.video-guide-page) .endnote .card,
+.insights-page:not(.video-guide-page) .casel-notes .card,
+.insights-page:not(.video-guide-page) .related-story-card,
+.insights-page:not(.video-guide-page) a.related-story-card,
+.insights-page:not(.video-guide-page) a.related-story-card:hover{background:var(--paper);border:1px solid var(--card-border);box-shadow:none}
+.insights-page:not(.video-guide-page) .grid,
+.insights-page:not(.video-guide-page) .related-stories-grid{gap:20px}
+.insights-page:not(.video-guide-page) .moment{margin:20px 0}
+.insights-page:not(.video-guide-page) .toc,
+.insights-page:not(.video-guide-page) .casel-rings li,
+.insights-page:not(.video-guide-page) .series-nav,
+.insights-page:not(.video-guide-page) .series-pill,
+.insights-page:not(.video-guide-page) .insight-panel{box-shadow:none}
+.insights-page:not(.video-guide-page) .endnote{background:none;border:0;box-shadow:none;padding:0}
+.insights-page:not(.video-guide-page) #games,
+.insights-page:not(.video-guide-page) #related-stories{background:none}
