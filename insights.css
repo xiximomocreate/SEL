@@ -280,7 +280,7 @@
   .insights-page .casel-wheel .casel-badge-dot{r:25px}
 }
 
-/* Shadow restraint for overview and VOL. 02–05. EP and homepage stay unchanged. */
+/* Shadow restraint for overview, VOL. 02–05, and EP. 01–11. Homepage stays unchanged. */
 .insights-page:not(.video-guide-page) .card,
 .insights-page:not(.video-guide-page) .card.moment,
 .insights-page:not(.video-guide-page) #moments .card,
@@ -301,3 +301,10 @@
 .insights-page:not(.video-guide-page) .endnote{background:none;border:0;box-shadow:none;padding:0}
 .insights-page:not(.video-guide-page) #games,
 .insights-page:not(.video-guide-page) #related-stories{background:none}
+.video-guide-page .card,
+.video-guide-page .video-info{background:var(--paper);border:1px solid var(--card-border);box-shadow:none}
+.video-guide-page .moment{margin:20px 0}
+.video-guide-page #watch{background:none}
+.video-guide-page .insight-panel,
+.video-guide-page .series-nav{box-shadow:none}
+.video-guide-page .video-preview-card{background:var(--paper)}
