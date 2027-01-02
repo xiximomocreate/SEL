@@ -308,3 +308,14 @@
 .video-guide-page .insight-panel,
 .video-guide-page .series-nav{box-shadow:none}
 .video-guide-page .video-preview-card{background:var(--paper)}
+
+/* Picture-book guides: 嘻嘻老師的心情書架. Homepage, VOL, and EP stay unchanged. */
+.book-shelf-page .insight-panel.video-hero,
+.book-guide-page .insight-panel.video-hero{grid-template-columns:1fr}
+.book-shelf-page .card-pill{display:inline-block;margin:0 0 10px;padding:3px 11px;border:1px solid var(--card-border);border-radius:999px;background:var(--paper);color:#526F4D;font-size:12.5px;font-weight:700;line-height:1.45;letter-spacing:.02em}
+.book-shelf-page .book-shelf-grid{gap:20px}
+.book-guide-page .video-series-pills{grid-template-columns:repeat(5,minmax(0,1fr))}
+.book-guide-page .endnote h2{font-size:clamp(18px,2.4vw,22px);margin:0 0 12px}
+.book-guide-page .endnote p{font-size:15px;color:var(--ink-soft)}
+.book-guide-page .quote{margin-top:18px}
+@media(max-width:600px){.book-guide-page .video-series-pills{grid-template-columns:repeat(2,minmax(0,1fr))}.book-guide-page .video-series-pill-current{grid-column:span 2}}
