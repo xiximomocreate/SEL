@@ -213,9 +213,9 @@ try {
           const epCard = document.querySelector('.video-guide-page .card');
           if (epCard) {
             const cs = getComputedStyle(epCard);
-            if (cs.backgroundColor !== 'rgb(255, 248, 236)') issues.push(`card bg ${cs.backgroundColor}`);
+            if (cs.backgroundColor !== 'rgb(255, 254, 251)') issues.push(`card bg ${cs.backgroundColor}`);
             if (cs.borderTopColor !== 'rgb(233, 217, 198)') issues.push(`card border ${cs.borderTopColor}`);
-            if (cs.boxShadow === 'none') issues.push('card shadow missing');
+            if (cs.boxShadow !== 'none') issues.push(`card shadow ${cs.boxShadow}`);
           }
           const expectedSize = window.innerWidth <= 480 ? '15.5px' : '16px';
           if (body.fontSize !== expectedSize) issues.push(`body size ${body.fontSize}`);
