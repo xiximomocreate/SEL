@@ -137,7 +137,7 @@
 
 總覽、VOL 02–05 與 EP 01–11 皆已套用；EP 只有影片框 .video-preview-card 保留陰影。
 
-## 心情書架
+## 情緒書架
 
 `sel-books.html` 與 BOOK 01–10 導讀沿用內頁 hero、紙白卡片與系列導覽。卡片用 `--paper`、`1px` 邊框、無陰影、間距 `20px`。Hero 眉標維持 `--paper` 底與 `#526F4D` 字色。主題粉彩只輪替各本導讀的 hero 與目前頁膠囊。
 
